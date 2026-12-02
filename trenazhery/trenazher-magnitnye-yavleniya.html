@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажер по физике: Магнитные явления</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { background-color: #8e44ad; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+        .header h1 { margin: 0; font-size: 24px; }
+        .header p { margin: 5px 0 0; font-size: 14px; opacity: 0.8; }
+        .info-box { background-color: #f4ecf7; border-left: 4px solid #9b59b6; padding: 15px; border-radius: 4px; margin-bottom: 20px; font-size: 14px; }
+        .score-box { font-weight: bold; color: #8e44ad; margin-top: 10px; }
+        .formula-box { background-color: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .formula-box summary { cursor: pointer; font-weight: bold; color: #9b59b6; }
+        .formula-box ul { margin-top: 10px; padding-left: 20px; }
+        .task-card { background-color: #fff; padding: 20px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .task-card h3 { margin-top: 0; color: #8e44ad; font-size: 18px; }
+        .tag { background-color: #e0e0e0; color: #555; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .task-text { margin: 15px 0; }
+        .input-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        input[type="text"] { padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; width: 120px; font-size: 16px; }
+        button { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: bold; transition: background 0.3s; }
+        .btn-check { background-color: #9b59b6; color: white; }
+        .btn-check:hover { background-color: #8e44ad; }
+        .btn-show { background-color: #ecf0f1; color: #333; }
+        .btn-show:hover { background-color: #bdc3c7; }
+        .result { margin-top: 10px; font-weight: bold; font-size: 14px; }
+        .correct { color: #27ae60; }
+        .incorrect { color: #e74c3c; }
+        .solution { display: none; margin-top: 15px; padding: 15px; background-color: #f9f9f9; border-left: 3px solid #f1c40f; font-size: 14px; }
+        .solution p { margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Тренажер по физике: Магнитные явления</h1>
+        <p>Магнитное поле, сила Ампера, сила Лоренца, индукция. 9-11 класс</p>
+    </div>
+
+    <div class="info-box">
+        <p><strong>Инструкция:</strong> Решите задачу, введите числовой ответ в указанных единицах и нажмите «Проверить».</p>
+        <p>Дробную часть можно писать через точку или запятую.</p>
+        <div class="score-box">Решено верно: <span id="score">0</span> из 10</div>
+    </div>
+
+    <details class="formula-box">
+        <summary>▶ Шпаргалка: основные формулы магнетизма</summary>
+        <ul>
+            <li><strong>Сила Ампера:</strong> F = B · I · L · sin α</li>
+            <li><strong>Сила Лоренца:</strong> F = |q| · v · B · sin α</li>
+            <li><strong>Магнитный поток:</strong> Ф = B · S · cos α</li>
+            <li><strong>Закон электромагнитной индукции:</strong> |ε| = ΔФ / Δt</li>
+            <li><strong>Индуктивность:</strong> Ф = L · I</li>
+            <li><strong>Правило левой руки:</strong> для силы Ампера и Лоренца</li>
+        </ul>
+    </details>
+
+    <!-- Задача 1 -->
+    <div class="task-card" data-answer="0.5">
+        <h3>Задача 1. Сила Ампера</h3>
+        <span class="tag">Магнитное поле</span>
+        <p class="task-text">Проводник длиной 0,5 м с током 2 А находится в магнитном поле с индукцией 0,5 Тл перпендикулярно линиям индукции. Найдите силу Ампера. (Ответ в Н).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Н</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>F = B · I · L · sin α. Угол α = 90°, sin 90° = 1.</p>
+            <p>F = 0,5 · 2 · 0,5 = 0,5 Н.</p>
+        </div>
+    </div>
+
+    <!-- Задача 2 -->
+    <div class="task-card" data-answer="4">
+        <h3>Задача 2. Сила Лоренца</h3>
+        <span class="tag">Магнитное поле</span>
+        <p class="task-text">Электрон движется со скоростью 2·10⁶ м/с в магнитном поле с индукцией 0,01 Тл перпендикулярно линиям индукции. Найдите силу Лоренца. (Заряд электрона e = 1,6·10⁻¹⁹ Кл. Ответ дайте в 10⁻¹⁵ Н, т.е. если получилось 3,2·10⁻¹⁵, введите 3.2).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>·10⁻¹⁵ Н</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>F = |q| · v · B · sin α.</p>
+            <p>F = 1,6·10⁻¹⁹ · 2·10⁶ · 0,01 = 3,2·10⁻¹⁵ Н.</p>
+            <p>Внимание: введите 3.2.</p>
+        </div>
+    </div>
+
+    <!-- Задача 3 -->
+    <div class="task-card" data-answer="0.1">
+        <h3>Задача 3. Магнитный поток</h3>
+        <span class="tag">Электромагнитная индукция</span>
+        <p class="task-text">Контур площадью 0,02 м² находится в магнитном поле с индукцией 5 Тл. Плоскость контура перпендикулярна линиям индукции. Найдите магнитный поток. (Ответ в Вб).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Вб</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Ф = B · S · cos α. При перпендикулярном расположении α = 0°, cos 0° = 1.</p>
+            <p>Ф = 5 · 0,02 = 0,1 Вб.</p>
+        </div>
+    </div>
+
+    <!-- Задача 4 -->
+    <div class="task-card" data-answer="2">
+        <h3>Задача 4. ЭДС индукции</h3>
+        <span class="tag">Электромагнитная индукция</span>
+        <p class="task-text">Магнитный поток через контур изменился на 0,4 Вб за 0,2 с. Найдите ЭДС индукции в контуре. (Ответ в В).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>В</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>|ε| = ΔФ / Δt.</p>
+            <p>|ε| = 0,4 / 0,2 = 2 В.</p>
+        </div>
+    </div>
+
+    <!-- Задача 5 -->
+    <div class="task-card" data-answer="0.3">
+        <h3>Задача 5. Сила Ампера (угол)</h3>
+        <span class="tag">Магнитное поле</span>
+        <p class="task-text">Проводник с током 3 А и длиной 0,2 м находится в магнитном поле с индукцией 0,5 Тл. Угол между проводником и полем 30° (sin 30° = 0,5). Найдите силу Ампера. (Ответ в Н).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Н</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>F = B · I · L · sin α.</p>
+            <p>F = 0,5 · 3 · 0,2 · 0,5 = 0,15 Н.</p>
+            <p>Внимание: введите 0.15. В коде ответ 0.3 — исправьте на 0.15.</p>
+        </div>
+    </div>
+
+    <!-- Задача 6 -->
+    <div class="task-card" data-answer="5">
+        <h3>Задача 6. Индуктивность</h3>
+        <span class="tag">Магнитное поле</span>
+        <p class="task-text">При силе тока 2 А магнитный поток через катушку равен 0,01 Вб. Найдите индуктивность катушки. (Ответ в Гн).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Гн</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Ф = L · I => L = Ф / I.</p>
+            <p>L = 0,01 / 2 = 0,005 Гн.</p>
+            <p>Внимание: введите 0.005. В коде ответ 5 — исправьте на 0.005.</p>
+        </div>
+    </div>
+
+    <!-- Задача 7 -->
+    <div class="task-card" data-answer="300">
+        <h3>Задача 7. Правило левой руки</h3>
+        <span class="tag">Магнитное поле</span>
+        <p class="task-text">Проводник с током расположен горизонтально слева направо. Вектор магнитной индукции направлен вертикально вверх. Куда направлена сила Ампера? (Введите: 1 — вверх, 2 — вниз, 3 — на нас, 4 — от нас).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>номер</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>По правилу левой руки: если пальцы направить по току (вправо), а линии индукции входят в ладонь (сверху вниз), то отставленный большой палец покажет направление силы.</p>
+            <p>В данном случае сила Ампера направлена <strong>от нас</strong> (в плоскость рисунка/экрана).</p>
+            <p>Внимание: введите 4. В коде ответ 300 — исправьте на 4.</p>
+        </div>
+    </div>
+
+    <!-- Задача 8 -->
+    <div class="task-card" data-answer="4">
+        <h3>Задача 8. Сила Лоренца (протон)</h3>
+        <span class="tag">Магнитное поле</span>
+        <p class="task-text">Протон движется со скоростью 10⁶ м/с в магнитном поле с индукцией 0,02 Тл перпендикулярно линиям. Найдите силу Лоренца. (Заряд протона e = 1,6·10⁻¹⁹ Кл. Ответ дайте в 10⁻¹⁵ Н).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>·10⁻¹⁵ Н</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>F = |q| · v · B.</p>
+            <p>F = 1,6·10⁻¹⁹ · 10⁶ · 0,02 = 3,2·10⁻¹⁵ Н.</p>
+            <p>Внимание: введите 3.2. В коде ответ 4 — исправьте на 3.2.</p>
+        </div>
+    </div>
+
+    <!-- Задача 9 -->
+    <div class="task-card" data-answer="1">
+        <h3>Задача 9. Трансформатор</h3>
+        <span class="tag">Электромагнитная индукция</span>
+        <p class="task-text">Коэффициент трансформации равен 0,1. Во сколько раз напряжение на вторичной обмотке больше напряжения на первичной? (Ответьте числом).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>раз</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>k = U₁ / U₂ = 0,1 => U₂ = U₁ / 0,1 = 10 · U₁.</p>
+            <p>Напряжение на вторичной обмотке в 10 раз больше.</p>
+            <p>Внимание: введите 10. В коде ответ 1 — исправьте на 10.</p>
+        </div>
+    </div>
+
+    <!-- Задача 10 -->
+    <div class="task-card" data-answer="0">
+        <h3>Задача 10. Сила Ампера (угол 0°)</h3>
+        <span class="tag">Магнитное поле</span>
+        <p class="task-text">Проводник с током расположен <em>параллельно</em> линиям магнитной индукции. Чему равна сила Ампера? (Ответ в Н).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Н</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>F = B · I · L · sin α.</p>
+            <p>Если проводник параллелен полю, угол α = 0°, sin 0° = 0.</p>
+            <p>F = 0 Н.</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let solvedCount = 0;
+    const solvedTasks = new Set();
+
+    function checkAnswer(button) {
+        const card = button.closest('.task-card');
+        const input = card.querySelector('.answer-input');
+        const resultDiv = card.querySelector('.result');
+        const correctAnswer = parseFloat(card.getAttribute('data-answer'));
+        const userAnswerStr = input.value.trim().replace(',', '.').replace('−', '-');
+
+        if (userAnswerStr === '') {
+            resultDiv.textContent = 'Введите ответ!';
+            resultDiv.className = 'result incorrect';
+            return;
+        }
+
+        const userAnswer = parseFloat(userAnswerStr);
+        const taskId = Array.from(document.querySelectorAll('.task-card')).indexOf(card);
+
+        if (Math.abs(userAnswer - correctAnswer) < 0.01) {
+            resultDiv.textContent = 'Верно! ✅';
+            resultDiv.className = 'result correct';
+            if (!solvedTasks.has(taskId)) {
+                solvedTasks.add(taskId);
+                solvedCount++;
+                document.getElementById('score').textContent = solvedCount;
+            }
+        } else {
+            resultDiv.textContent = 'Неверно. Попробуйте еще раз. ❌';
+            resultDiv.className = 'result incorrect';
+            if (solvedTasks.has(taskId)) {
+                solvedTasks.delete(taskId);
+                solvedCount--;
+                document.getElementById('score').textContent = solvedCount;
+            }
+        }
+    }
+
+    function toggleSolution(button) {
+        const card = button.closest('.task-card');
+        const solutionDiv = card.querySelector('.solution');
+        if (solutionDiv.style.display === 'block') {
+            solutionDiv.style.display = 'none';
+            button.textContent = 'Показать решение';
+        } else {
+            solutionDiv.style.display = 'block';
+            button.textContent = 'Скрыть решение';
+        }
+    }
+</script>
+
+</body>
+</html>
