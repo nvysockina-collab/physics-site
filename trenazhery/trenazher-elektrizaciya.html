@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажер по физике: Электризация</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { background-color: #1a5276; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+        .header h1 { margin: 0; font-size: 24px; }
+        .header p { margin: 5px 0 0; font-size: 14px; opacity: 0.8; }
+        .info-box { background-color: #eaf2f8; border-left: 4px solid #2e86c1; padding: 15px; border-radius: 4px; margin-bottom: 20px; font-size: 14px; }
+        .score-box { font-weight: bold; color: #1a5276; margin-top: 10px; }
+        .formula-box { background-color: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .formula-box summary { cursor: pointer; font-weight: bold; color: #2e86c1; }
+        .formula-box ul { margin-top: 10px; padding-left: 20px; }
+        .task-card { background-color: #fff; padding: 20px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .task-card h3 { margin-top: 0; color: #1a5276; font-size: 18px; }
+        .tag { background-color: #e0e0e0; color: #555; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .task-text { margin: 15px 0; }
+        .input-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        input[type="text"] { padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; width: 120px; font-size: 16px; }
+        button { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: bold; transition: background 0.3s; }
+        .btn-check { background-color: #2e86c1; color: white; }
+        .btn-check:hover { background-color: #2471a3; }
+        .btn-show { background-color: #ecf0f1; color: #333; }
+        .btn-show:hover { background-color: #bdc3c7; }
+        .result { margin-top: 10px; font-weight: bold; font-size: 14px; }
+        .correct { color: #27ae60; }
+        .incorrect { color: #e74c3c; }
+        .solution { display: none; margin-top: 15px; padding: 15px; background-color: #f9f9f9; border-left: 3px solid #f1c40f; font-size: 14px; }
+        .solution p { margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Тренажер по физике: Электризация</h1>
+        <p>Электрический заряд, закон Кулона, строение атома. 8 класс</p>
+    </div>
+
+    <div class="info-box">
+        <p><strong>Инструкция:</strong> Решите задачу, введите числовой ответ в указанных единицах и нажмите «Проверить».</p>
+        <p>Дробную часть можно писать через точку или запятую. Элементарный заряд e = 1,6·10⁻¹⁹ Кл, k = 9·10⁹ Н·м²/Кл².</p>
+        <div class="score-box">Решено верно: <span id="score">0</span> из 10</div>
+    </div>
+
+    <details class="formula-box">
+        <summary>▶ Шпаргалка: электризация и закон Кулона</summary>
+        <ul>
+            <li><strong>Заряд тела:</strong> q = N·e (N — число избыточных электронов)</li>
+            <li><strong>Закон Кулона:</strong> F = k·|q₁|·|q₂| / r²</li>
+            <li><strong>Закон сохранения заряда:</strong> q₁ + q₂ = q₁' + q₂'</li>
+            <li><strong>При электризации трением</strong> тела получают равные по модулю заряды противоположных знаков</li>
+            <li><strong>Одноимённые заряды</strong> отталкиваются, <strong>разноимённые</strong> — притягиваются</li>
+            <li><strong>Электрон</strong> заряжен отрицательно, <strong>протон</strong> — положительно</li>
+        </ul>
+    </details>
+
+    <!-- Задача 1 -->
+    <div class="task-card" data-answer="2">
+        <h3>Задача 1. Элементарный заряд</h3>
+        <span class="tag">Электрический заряд</span>
+        <p class="task-text">Телу сообщили заряд q = 3,2·10⁻¹⁹ Кл. Сколько избыточных электронов оно получило? e = 1,6·10⁻¹⁹ Кл.</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>электронов</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>N = q / e.</p>
+            <p>N = 3,2·10⁻¹⁹ / 1,6·10⁻¹⁹ = 2.</p>
+        </div>
+    </div>
+
+    <!-- Задача 2 -->
+    <div class="task-card" data-answer="0.5">
+        <h3>Задача 2. Закон Кулона</h3>
+        <span class="tag">Закон Кулона</span>
+        <p class="task-text">Два точечных заряда по 1·10⁻⁶ Кл каждый находятся на расстоянии 0,2 м друг от друга. Найдите силу их взаимодействия. k = 9·10⁹ Н·м²/Кл². Ответ в ньютонах.</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Н</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>F = k·q₁·q₂ / r².</p>
+            <p>F = 9·10⁹ · (1·10⁻⁶)² / (0,2)² = 9·10⁹ · 10⁻¹² / 0,04 = 0,5 Н.</p>
+        </div>
+    </div>
+
+    <!-- Задача 3 (исправлено: ответ 0.3) -->
+    <div class="task-card" data-answer="0.3">
+        <h3>Задача 3. Закон Кулона (расстояние)</h3>
+        <span class="tag">Закон Кулона</span>
+        <p class="task-text">Сила взаимодействия двух зарядов по 1·10⁻⁶ Кл равна 0,1 Н. Найдите расстояние между ними. k = 9·10⁹ Н·м²/Кл². Ответ в метрах, округлите до десятых.</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>м</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>F = k·q₁·q₂ / r² => r = √(k·q₁·q₂ / F).</p>
+            <p>r = √(9·10⁹ · (1·10⁻⁶)² / 0,1) = √(9·10⁻³ / 0,1) = √0,09 = 0,3 м.</p>
+        </div>
+    </div>
+
+    <!-- Задача 4 (исправлено: ответ -1) -->
+    <div class="task-card" data-answer="-1">
+        <h3>Задача 4. Знаки зарядов</h3>
+        <span class="tag">Взаимодействие зарядов</span>
+        <p class="task-text">Два одинаковых по модулю заряда притягиваются. Один из них положительный. Чему равен знак второго заряда? (Введите −1 для отрицательного заряда.)</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>знак</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Разноимённые заряды притягиваются. Значит, второй заряд отрицательный.</p>
+            <p>Ответ: −1.</p>
+        </div>
+    </div>
+
+    <!-- Задача 5 -->
+    <div class="task-card" data-answer="0.6">
+        <h3>Задача 5. Закон сохранения заряда</h3>
+        <span class="tag">Электризация</span>
+        <p class="task-text">Два одинаковых проводящих шарика имеют заряды +0,8 мкКл и +0,4 мкКл. Их привели в соприкосновение и развели. Какой заряд (в мкКл) стал у каждого шарика?</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>мкКл</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>При соприкосновении одинаковых шариков заряд делится поровну:</p>
+            <p>q = (q₁ + q₂) / 2 = (0,8 + 0,4) / 2 = 0,6 мкКл.</p>
+        </div>
+    </div>
+
+    <!-- Задача 6 -->
+    <div class="task-card" data-answer="2">
+        <h3>Задача 6. Электризация трением</h3>
+        <span class="tag">Электризация</span>
+        <p class="task-text">При трении стеклянной палочки о шёлк палочка получила заряд +2·10⁻⁹ Кл. Какой по модулю заряд (в 10⁻⁹ Кл) получил шёлк?</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>·10⁻⁹ Кл</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>При электризации трением тела получают равные по модулю заряды противоположных знаков.</p>
+            <p>|q_шёлк| = 2·10⁻⁹ Кл.</p>
+        </div>
+    </div>
+
+    <!-- Задача 7 -->
+    <div class="task-card" data-answer="7.2">
+        <h3>Задача 7. Сила Кулона (разные заряды)</h3>
+        <span class="tag">Закон Кулона</span>
+        <p class="task-text">Два заряда 2·10⁻⁶ Кл и 4·10⁻⁶ Кл находятся на расстоянии 0,1 м. Найдите силу взаимодействия. k = 9·10⁹ Н·м²/Кл². Ответ в ньютонах.</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Н</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>F = k·q₁·q₂ / r².</p>
+            <p>F = 9·10⁹ · 2·10⁻⁶ · 4·10⁻⁶ / (0,1)² = 7,2 Н.</p>
+        </div>
+    </div>
+
+    <!-- Задача 8 -->
+    <div class="task-card" data-answer="1">
+        <h3>Задача 8. Строение атома</h3>
+        <span class="tag">Строение атома</span>
+        <p class="task-text">Атом гелия (He) потерял один электрон. Каков заряд образовавшегося иона в элементарных зарядах e? (Введите число: 1 или −1.)</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>e</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Нейтральный атом гелия имеет 2 протона и 2 электрона.</p>
+            <p>Потеряв 1 электрон, он получает избыток положительного заряда +1e.</p>
+        </div>
+    </div>
+
+    <!-- Задача 9 (исправлено: заряд -6,4·10⁻¹⁹, ответ 4) -->
+    <div class="task-card" data-answer="4">
+        <h3>Задача 9. Число электронов</h3>
+        <span class="tag">Электрический заряд</span>
+        <p class="task-text">Заряд тела равен −6,4·10⁻¹⁹ Кл. Сколько избыточных электронов на нём? e = 1,6·10⁻¹⁹ Кл.</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>электронов</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>N = |q| / e.</p>
+            <p>N = 6,4·10⁻¹⁹ / 1,6·10⁻¹⁹ = 4.</p>
+        </div>
+    </div>
+
+    <!-- Задача 10 (исправлено: ответ 1) -->
+    <div class="task-card" data-answer="1">
+        <h3>Задача 10. Суммарный заряд</h3>
+        <span class="tag">Закон сохранения заряда</span>
+        <p class="task-text">Три капли имеют заряды +2e, −3e и +2e. Каков суммарный заряд (в e)?</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>e</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>q = 2e + (−3e) + 2e = 1e.</p>
+            <p>Ответ: 1.</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let solvedCount = 0;
+    const solvedTasks = new Set();
+
+    function checkAnswer(button) {
+        const card = button.closest('.task-card');
+        const input = card.querySelector('.answer-input');
+        const resultDiv = card.querySelector('.result');
+        const correctAnswer = parseFloat(card.getAttribute('data-answer'));
+        const userAnswerStr = input.value.trim().replace(',', '.');
+
+        if (userAnswerStr === '') {
+            resultDiv.textContent = 'Введите ответ!';
+            resultDiv.className = 'result incorrect';
+            return;
+        }
+
+        const userAnswer = parseFloat(userAnswerStr);
+        const taskId = Array.from(document.querySelectorAll('.task-card')).indexOf(card);
+
+        if (Math.abs(userAnswer - correctAnswer) < 0.01) {
+            resultDiv.textContent = 'Верно! ✅';
+            resultDiv.className = 'result correct';
+            if (!solvedTasks.has(taskId)) {
+                solvedTasks.add(taskId);
+                solvedCount++;
+                document.getElementById('score').textContent = solvedCount;
+            }
+        } else {
+            resultDiv.textContent = 'Неверно. Попробуйте еще раз. ❌';
+            resultDiv.className = 'result incorrect';
+            if (solvedTasks.has(taskId)) {
+                solvedTasks.delete(taskId);
+                solvedCount--;
+                document.getElementById('score').textContent = solvedCount;
+            }
+        }
+    }
+
+    function toggleSolution(button) {
+        const card = button.closest('.task-card');
+        const solutionDiv = card.querySelector('.solution');
+        if (solutionDiv.style.display === 'block') {
+            solutionDiv.style.display = 'none';
+            button.textContent = 'Показать решение';
+        } else {
+            solutionDiv.style.display = 'block';
+            button.textContent = 'Скрыть решение';
+        }
+    }
+</script>
+
+</body>
+</html>
