@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажер по физике: Термодинамика</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { background-color: #d35400; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+        .header h1 { margin: 0; font-size: 24px; }
+        .header p { margin: 5px 0 0; font-size: 14px; opacity: 0.8; }
+        .info-box { background-color: #fcf3e8; border-left: 4px solid #e67e22; padding: 15px; border-radius: 4px; margin-bottom: 20px; font-size: 14px; }
+        .score-box { font-weight: bold; color: #d35400; margin-top: 10px; }
+        .formula-box { background-color: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .formula-box summary { cursor: pointer; font-weight: bold; color: #e67e22; }
+        .formula-box ul { margin-top: 10px; padding-left: 20px; }
+        .task-card { background-color: #fff; padding: 20px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .task-card h3 { margin-top: 0; color: #d35400; font-size: 18px; }
+        .tag { background-color: #e0e0e0; color: #555; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .task-text { margin: 15px 0; }
+        .input-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        input[type="text"] { padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; width: 120px; font-size: 16px; }
+        button { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: bold; transition: background 0.3s; }
+        .btn-check { background-color: #e67e22; color: white; }
+        .btn-check:hover { background-color: #d35400; }
+        .btn-show { background-color: #ecf0f1; color: #333; }
+        .btn-show:hover { background-color: #bdc3c7; }
+        .result { margin-top: 10px; font-weight: bold; font-size: 14px; }
+        .correct { color: #27ae60; }
+        .incorrect { color: #e74c3c; }
+        .solution { display: none; margin-top: 15px; padding: 15px; background-color: #f9f9f9; border-left: 3px solid #f1c40f; font-size: 14px; }
+        .solution p { margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Тренажер по физике: Термодинамика</h1>
+        <p>Внутренняя энергия, теплота, КПД. 8-10 класс</p>
+    </div>
+
+    <div class="info-box">
+        <p><strong>Инструкция:</strong> Решите задачу, введите числовой ответ в указанных единицах и нажмите «Проверить».</p>
+        <p>Дробную часть можно писать через точку или запятую. Удельная теплоемкость воды c = 4200 Дж/(кг·°C), теплота сгорания бензина q = 4,6·10⁷ Дж/кг.</p>
+        <div class="score-box">Решено верно: <span id="score">0</span> из 10</div>
+    </div>
+
+    <details class="formula-box">
+        <summary>▶ Шпаргалка: основные формулы термодинамики</summary>
+        <ul>
+            <li><strong>Нагревание/охлаждение:</strong> Q = c · m · Δt</li>
+            <li><strong>Плавление/кристаллизация:</strong> Q = λ · m</li>
+            <li><strong>Парообразование/конденсация:</strong> Q = L · m</li>
+            <li><strong>Сгорание топлива:</strong> Q = q · m</li>
+            <li><strong>Первый закон термодинамики:</strong> ΔU = Q − A (или Q = ΔU + A)</li>
+            <li><strong>КПД теплового двигателя:</strong> η = (Q₁ − Q₂) / Q₁ = A / Q₁</li>
+        </ul>
+    </details>
+
+    <!-- Задача 1 -->
+    <div class="task-card" data-answer="42000">
+        <h3>Задача 1. Нагревание воды</h3>
+        <span class="tag">Количество теплоты</span>
+        <p class="task-text">Какое количество теплоты нужно для нагревания 2 кг воды на 5 °C? c = 4200 Дж/(кг·°C).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Дж</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Q = c · m · Δt.</p>
+            <p>Q = 4200 · 2 · 5 = 42 000 Дж.</p>
+        </div>
+    </div>
+
+    <!-- Задача 2 -->
+    <div class="task-card" data-answer="0.5">
+        <h3>Задача 2. Внутренняя энергия</h3>
+        <span class="tag">Первый закон</span>
+        <p class="task-text">Газу передано 2 кДж теплоты, при этом он совершил работу 1,5 кДж. На сколько изменилась его внутренняя энергия? Ответ дайте в кДж.</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>кДж</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Первый закон термодинамики: ΔU = Q − A.</p>
+            <p>ΔU = 2 кДж − 1,5 кДж = 0,5 кДж.</p>
+        </div>
+    </div>
+
+    <!-- Задача 3 -->
+    <div class="task-card" data-answer="0.4">
+        <h3>Задача 3. КПД двигателя</h3>
+        <span class="tag">Тепловые двигатели</span>
+        <p class="task-text">Тепловой двигатель получает от нагревателя 500 кДж теплоты, а отдает холодильнику 300 кДж. Каков его КПД? Ответ дайте в долях (например, 0,4).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>доли</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>η = (Q₁ − Q₂) / Q₁.</p>
+            <p>η = (500 − 300) / 500 = 200 / 500 = 0,4 (или 40%).</p>
+        </div>
+    </div>
+
+    <!-- Задача 4 -->
+    <div class="task-card" data-answer="340">
+        <h3>Задача 4. Плавление льда</h3>
+        <span class="tag">Фазовые переходы</span>
+        <p class="task-text">Какое количество теплоты нужно для плавления 1 кг льда при 0 °C? Удельная теплота плавления льда λ = 3,4·10⁵ Дж/кг. Ответ в кДж.</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>кДж</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Q = λ · m.</p>
+            <p>Q = 3,4·10⁵ · 1 = 340 000 Дж = 340 кДж.</p>
+        </div>
+    </div>
+
+    <!-- Задача 5 -->
+    <div class="task-card" data-answer="23">
+        <h3>Задача 5. Сгорание топлива</h3>
+        <span class="tag">Количество теплоты</span>
+        <p class="task-text">Сколько теплоты выделится при полном сгорании 0,5 кг бензина? q = 4,6·10⁷ Дж/кг. Ответ дайте в МДж.</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>МДж</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Q = q · m.</p>
+            <p>Q = 4,6·10⁷ · 0,5 = 2,3·10⁷ Дж = 23 МДж.</p>
+        </div>
+    </div>
+
+    <!-- Задача 6 -->
+    <div class="task-card" data-answer="40">
+        <h3>Задача 6. Работа газа</h3>
+        <span class="tag">Первый закон</span>
+        <p class="task-text">Газ получил 100 Дж теплоты, его внутренняя энергия увеличилась на 60 Дж. Какую работу совершил газ?</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Дж</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Q = ΔU + A => A = Q − ΔU.</p>
+            <p>A = 100 − 60 = 40 Дж.</p>
+        </div>
+    </div>
+
+    <!-- Задача 7 -->
+    <div class="task-card" data-answer="4.6">
+        <h3>Задача 7. Парообразование</h3>
+        <span class="tag">Фазовые переходы</span>
+        <p class="task-text">Сколько теплоты нужно для превращения 2 кг воды в пар при 100 °C? Удельная теплота парообразования воды L = 2,3·10⁶ Дж/кг. Ответ дайте в МДж.</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>МДж</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Q = L · m.</p>
+            <p>Q = 2,3·10⁶ · 2 = 4,6·10⁶ Дж = 4,6 МДж.</p>
+        </div>
+    </div>
+
+    <!-- Задача 8 -->
+    <div class="task-card" data-answer="40">
+        <h3>Задача 8. КПД (работа)</h3>
+        <span class="tag">Тепловые двигатели</span>
+        <p class="task-text">КПД теплового двигателя 25%. Какое количество теплоты (в кДж) он получает от нагревателя, если совершает полезную работу 10 кДж?</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>кДж</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>η = A / Q₁ => Q₁ = A / η.</p>
+            <p>Q₁ = 10 / 0,25 = 40 кДж.</p>
+        </div>
+    </div>
+
+    <!-- Задача 9 -->
+    <div class="task-card" data-answer="60">
+        <h3>Задача 9. Уравнение теплового баланса</h3>
+        <span class="tag">Тепловой баланс</span>
+        <p class="task-text">Смешали 1 кг воды при 20 °C и 2 кг воды при 80 °C. Какая установится температура? (Ответ в °C).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>°C</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Q₁ = Q₂ => c·m₁·(t − 20) = c·m₂·(80 − t).</p>
+            <p>1·(t − 20) = 2·(80 − t) => t − 20 = 160 − 2t => 3t = 180 => t = 60 °C.</p>
+        </div>
+    </div>
+
+    <!-- Задача 10 -->
+    <div class="task-card" data-answer="300">
+        <h3>Задача 10. Работа и теплота</h3>
+        <span class="tag">Первый закон</span>
+        <p class="task-text">Газу передали 800 Дж теплоты. Внутренняя энергия газа увеличилась на 500 Дж. Какую работу совершил газ?</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Дж</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>A = Q − ΔU.</p>
+            <p>A = 800 − 500 = 300 Дж.</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let solvedCount = 0;
+    const solvedTasks = new Set();
+
+    function checkAnswer(button) {
+        const card = button.closest('.task-card');
+        const input = card.querySelector('.answer-input');
+        const resultDiv = card.querySelector('.result');
+        const correctAnswer = parseFloat(card.getAttribute('data-answer'));
+        const userAnswerStr = input.value.trim().replace(',', '.').replace('−', '-');
+
+        if (userAnswerStr === '') {
+            resultDiv.textContent = 'Введите ответ!';
+            resultDiv.className = 'result incorrect';
+            return;
+        }
+
+        const userAnswer = parseFloat(userAnswerStr);
+        const taskId = Array.from(document.querySelectorAll('.task-card')).indexOf(card);
+
+        if (Math.abs(userAnswer - correctAnswer) < 0.01) {
+            resultDiv.textContent = 'Верно! ✅';
+            resultDiv.className = 'result correct';
+            if (!solvedTasks.has(taskId)) {
+                solvedTasks.add(taskId);
+                solvedCount++;
+                document.getElementById('score').textContent = solvedCount;
+            }
+        } else {
+            resultDiv.textContent = 'Неверно. Попробуйте еще раз. ❌';
+            resultDiv.className = 'result incorrect';
+            if (solvedTasks.has(taskId)) {
+                solvedTasks.delete(taskId);
+                solvedCount--;
+                document.getElementById('score').textContent = solvedCount;
+            }
+        }
+    }
+
+    function toggleSolution(button) {
+        const card = button.closest('.task-card');
+        const solutionDiv = card.querySelector('.solution');
+        if (solutionDiv.style.display === 'block') {
+            solutionDiv.style.display = 'none';
+            button.textContent = 'Показать решение';
+        } else {
+            solutionDiv.style.display = 'block';
+            button.textContent = 'Скрыть решение';
+        }
+    }
+</script>
+
+</body>
+</html>
