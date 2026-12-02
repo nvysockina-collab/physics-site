@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажер по физике: Оптика</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { background-color: #2980b9; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+        .header h1 { margin: 0; font-size: 24px; }
+        .header p { margin: 5px 0 0; font-size: 14px; opacity: 0.8; }
+        .info-box { background-color: #eaf2f8; border-left: 4px solid #3498db; padding: 15px; border-radius: 4px; margin-bottom: 20px; font-size: 14px; }
+        .score-box { font-weight: bold; color: #2980b9; margin-top: 10px; }
+        .formula-box { background-color: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .formula-box summary { cursor: pointer; font-weight: bold; color: #3498db; }
+        .formula-box ul { margin-top: 10px; padding-left: 20px; }
+        .task-card { background-color: #fff; padding: 20px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .task-card h3 { margin-top: 0; color: #2980b9; font-size: 18px; }
+        .tag { background-color: #e0e0e0; color: #555; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .task-text { margin: 15px 0; }
+        .input-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        input[type="text"] { padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; width: 120px; font-size: 16px; }
+        button { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: bold; transition: background 0.3s; }
+        .btn-check { background-color: #3498db; color: white; }
+        .btn-check:hover { background-color: #2980b9; }
+        .btn-show { background-color: #ecf0f1; color: #333; }
+        .btn-show:hover { background-color: #bdc3c7; }
+        .result { margin-top: 10px; font-weight: bold; font-size: 14px; }
+        .correct { color: #27ae60; }
+        .incorrect { color: #e74c3c; }
+        .solution { display: none; margin-top: 15px; padding: 15px; background-color: #f9f9f9; border-left: 3px solid #f1c40f; font-size: 14px; }
+        .solution p { margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Тренажер по физике: Оптика</h1>
+        <p>Свет, отражение, преломление, линзы. 8-11 класс</p>
+    </div>
+
+    <div class="info-box">
+        <p><strong>Инструкция:</strong> Решите задачу, введите числовой ответ в указанных единицах и нажмите «Проверить».</p>
+        <p>Дробную часть можно писать через точку или запятую. Скорость света в вакууме c = 3·10⁸ м/с.</p>
+        <div class="score-box">Решено верно: <span id="score">0</span> из 10</div>
+    </div>
+
+    <details class="formula-box">
+        <summary>▶ Шпаргалка: основные формулы оптики</summary>
+        <ul>
+            <li><strong>Закон отражения:</strong> угол падения равен углу отражения (α = γ)</li>
+            <li><strong>Показатель преломления:</strong> n = c / v</li>
+            <li><strong>Закон преломления (Снеллиус):</strong> sin α / sin β = n₂ / n₁</li>
+            <li><strong>Оптическая сила линзы:</strong> D = 1 / F (в диоптриях, дптр)</li>
+            <li><strong>Формула тонкой линзы:</strong> 1/F = 1/d + 1/f</li>
+            <li><strong>Увеличение линзы:</strong> Г = H / h = f / d</li>
+        </ul>
+    </details>
+
+    <!-- Задача 1 -->
+    <div class="task-card" data-answer="60">
+        <h3>Задача 1. Закон отражения</h3>
+        <span class="tag">Отражение света</span>
+        <p class="task-text">Луч света падает на плоское зеркало под углом 30° к поверхности зеркала. Чему равен угол отражения (в градусах)?</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>°</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Угол падения — это угол между лучом и перпендикуляром к зеркалу.</p>
+            <p>Если угол с поверхностью 30°, то угол падения = 90° − 30° = 60°.</p>
+            <p>Угол отражения равен углу падения: 60°.</p>
+        </div>
+    </div>
+
+    <!-- Задача 2 -->
+    <div class="task-card" data-answer="1.5">
+        <h3>Задача 2. Скорость света в среде</h3>
+        <span class="tag">Преломление света</span>
+        <p class="task-text">Абсолютный показатель преломления стекла n = 1,5. Во сколько раз скорость света в стекле меньше, чем в вакууме? (Ответьте числом).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>раз</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>n = c / v, значит c/v = n.</p>
+            <p>Скорость в вакууме больше в n раз, то есть в 1,5 раза.</p>
+        </div>
+    </div>
+
+    <!-- Задача 3 -->
+    <div class="task-card" data-answer="2">
+        <h3>Задача 3. Оптическая сила линзы</h3>
+        <span class="tag">Линзы</span>
+        <p class="task-text">Фокусное расстояние линзы F = 50 см. Чему равна её оптическая сила? (Ответ в дптр).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>дптр</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>D = 1 / F.</p>
+            <p>Переводим в СИ: F = 50 см = 0,5 м.</p>
+            <p>D = 1 / 0,5 = 2 дптр.</p>
+        </div>
+    </div>
+
+    <!-- Задача 4 -->
+    <div class="task-card" data-answer="20">
+        <h3>Задача 4. Фокусное расстояние</h3>
+        <span class="tag">Линзы</span>
+        <p class="task-text">Оптическая сила линзы D = 5 дптр. Чему равно её фокусное расстояние? (Ответ в см).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>см</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>F = 1 / D.</p>
+            <p>F = 1 / 5 = 0,2 м = 20 см.</p>
+        </div>
+    </div>
+
+    <!-- Задача 5 -->
+    <div class="task-card" data-answer="30">
+        <h3>Задача 5. Формула тонкой линзы</h3>
+        <span class="tag">Линзы</span>
+        <p class="task-text">Предмет находится на расстоянии d = 60 см от собирающей линзы с фокусным расстоянием F = 20 см. На каком расстоянии f (в см) от линзы получится изображение?</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>см</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>1/F = 1/d + 1/f => 1/f = 1/F − 1/d.</p>
+            <p>1/f = 1/20 − 1/60 = 3/60 − 1/60 = 2/60 = 1/30.</p>
+            <p>f = 30 см.</p>
+        </div>
+    </div>
+
+    <!-- Задача 6 -->
+    <div class="task-card" data-answer="2">
+        <h3>Задача 6. Увеличение линзы</h3>
+        <span class="tag">Линзы</span>
+        <p class="task-text">Высота предмета 2 см, высота его действительного изображения 4 см. Чему равно линейное увеличение линзы?</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>раз</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Увеличение Г = H / h.</p>
+            <p>Г = 4 / 2 = 2.</p>
+        </div>
+    </div>
+
+    <!-- Задача 7 -->
+    <div class="task-card" data-answer="1.41">
+        <h3>Задача 7. Показатель преломления</h3>
+        <span class="tag">Преломление света</span>
+        <p class="task-text">Свет переходит из воздуха (n₁ = 1) в среду. Угол падения 45°, угол преломления 30°. Найдите показатель преломления среды. (sin 45° ≈ 0,707; sin 30° = 0,5).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>—</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>sin α / sin β = n₂ / n₁.</p>
+            <p>n₂ = n₁ · (sin α / sin β) = 1 · (0,707 / 0,5) ≈ 1,414.</p>
+            <p>Округляем до 1,41.</p>
+        </div>
+    </div>
+
+    <!-- Задача 8 -->
+    <div class="task-card" data-answer="-5">
+        <h3>Задача 8. Оптическая сила (отрицательная)</h3>
+        <span class="tag">Линзы</span>
+        <p class="task-text">Фокусное расстояние рассеивающей линзы F = −20 см. Чему равна её оптическая сила? (Ответ в дптр, обязательно с минусом).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>дптр</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>D = 1 / F.</p>
+            <p>F = −20 см = −0,2 м.</p>
+            <p>D = 1 / (−0,2) = −5 дптр.</p>
+        </div>
+    </div>
+
+    <!-- Задача 9 -->
+    <div class="task-card" data-answer="41.7">
+        <h3>Задача 9. Угол преломления</h3>
+        <span class="tag">Преломление света</span>
+        <p class="task-text">Луч переходит из воды (n₁ = 1,33) в воздух (n₂ = 1). Угол падения 30°. Под каким углом (в градусах) луч выйдет в воздух? (sin 30° = 0,5). Ответ округлите до десятых.</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>°</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>sin α / sin β = n₂ / n₁ => sin β = sin α · (n₁ / n₂).</p>
+            <p>sin β = 0,5 · (1,33 / 1) = 0,665.</p>
+            <p>β = arcsin(0,665) ≈ 41,7°.</p>
+        </div>
+    </div>
+
+    <!-- Задача 10 -->
+    <div class="task-card" data-answer="1.5">
+        <h3>Задача 10. Скорость света в среде (расчет)</h3>
+        <span class="tag">Преломление света</span>
+        <p class="task-text">Скорость света в некоторой среде равна 2·10⁸ м/с. Чему равен абсолютный показатель преломления этой среды? (c = 3·10⁸ м/с).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>—</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>n = c / v.</p>
+            <p>n = (3·10⁸) / (2·10⁸) = 1,5.</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let solvedCount = 0;
+    const solvedTasks = new Set();
+
+    function checkAnswer(button) {
+        const card = button.closest('.task-card');
+        const input = card.querySelector('.answer-input');
+        const resultDiv = card.querySelector('.result');
+        const correctAnswer = parseFloat(card.getAttribute('data-answer'));
+        const userAnswerStr = input.value.trim().replace(',', '.').replace('−', '-');
+
+        if (userAnswerStr === '') {
+            resultDiv.textContent = 'Введите ответ!';
+            resultDiv.className = 'result incorrect';
+            return;
+        }
+
+        const userAnswer = parseFloat(userAnswerStr);
+        const taskId = Array.from(document.querySelectorAll('.task-card')).indexOf(card);
+
+        if (Math.abs(userAnswer - correctAnswer) < 0.01) {
+            resultDiv.textContent = 'Верно! ✅';
+            resultDiv.className = 'result correct';
+            if (!solvedTasks.has(taskId)) {
+                solvedTasks.add(taskId);
+                solvedCount++;
+                document.getElementById('score').textContent = solvedCount;
+            }
+        } else {
+            resultDiv.textContent = 'Неверно. Попробуйте еще раз. ❌';
+            resultDiv.className = 'result incorrect';
+            if (solvedTasks.has(taskId)) {
+                solvedTasks.delete(taskId);
+                solvedCount--;
+                document.getElementById('score').textContent = solvedCount;
+            }
+        }
+    }
+
+    function toggleSolution(button) {
+        const card = button.closest('.task-card');
+        const solutionDiv = card.querySelector('.solution');
+        if (solutionDiv.style.display === 'block') {
+            solutionDiv.style.display = 'none';
+            button.textContent = 'Показать решение';
+        } else {
+            solutionDiv.style.display = 'block';
+            button.textContent = 'Скрыть решение';
+        }
+    }
+</script>
+
+</body>
+</html>
