@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рабочие тетради по физике | Модель ЗУН</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',Tahoma,sans-serif; line-height:1.6; color:#2c3e50;
+         background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); padding:20px; }
+  .container { max-width:1000px; margin:0 auto; background:#fff; border-radius:20px;
+               box-shadow:0 20px 60px rgba(0,0,0,.3); overflow:hidden; }
+  .topbar { background:#4a76a8; color:#fff; text-align:center; padding:12px; }
+  .topbar a { color:#ffd700; font-weight:bold; text-decoration:none; }
+  .header { background:linear-gradient(135deg,#667eea,#764ba2); color:#fff; padding:40px; text-align:center; }
+  .header h1 { font-size:2.3em; }
+  .header p { opacity:.9; margin-top:8px; font-size:1.1em; }
+  .content { padding:30px; }
+  .filters { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:30px; }
+  .filter-btn { border:2px solid #667eea; background:#fff; color:#667eea; padding:8px 20px;
+                border-radius:30px; cursor:pointer; font-weight:bold; transition:.2s; font-size:1em; }
+  .filter-btn.active, .filter-btn:hover { background:#667eea; color:#fff; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; }
+  .card { background:#fff; border:2px solid #eee; border-radius:15px; padding:25px;
+          display:flex; flex-direction:column; gap:12px; transition:.2s; }
+  .card:hover { transform:translateY(-4px); box-shadow:0 10px 25px rgba(102,126,234,.25); border-color:#667eea; }
+  .badge { align-self:flex-start; font-size:.8em; font-weight:bold; padding:4px 12px; border-radius:20px; }
+  .b7 { background:#e8f5e9; color:#2e7d32; }
+  .b8 { background:#e3f2fd; color:#1565c0; }
+  .b9 { background:#fff3e0; color:#e65100; }
+  .card h3 { font-size:1.25em; color:#2c3e50; }
+  .card .desc { color:#666; font-size:.95em; flex-grow:1; }
+  .status { font-size:.85em; font-weight:bold; }
+  .ready { color:#2e7d32; }
+  .soon { color:#999; }
+  .btn { text-align:center; padding:10px; border-radius:10px; text-decoration:none; font-weight:bold; display:block; }
+  .btn-go { background:#667eea; color:#fff; }
+  .btn-go:hover { background:#5568d3; }
+  .btn-soon { background:#f0f0f0; color:#aaa; cursor:not-allowed; }
+  .footer { text-align:center; padding:20px; color:#666; font-size:.9em; border-top:1px solid #eee; }
+  .footer a { color:#667eea; text-decoration:none; margin:0 10px; }
+  .footer a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">📢 Сообщество ОГЭ по физике: <a href="https://vk.ru/9oge_physics">vk.ru/9oge_physics</a></div>
+  <div class="header">
+    <h1>📚 Рабочие тетради по физике</h1>
+    <p>Модель ЗУН: <strong>Знаю → Умею → Владею</strong> + рефлексия</p>
+  </div>
+
+  <div class="content">
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Все</button>
+      <button class="filter-btn" data-filter="7">7 класс</button>
+      <button class="filter-btn" data-filter="8">8 класс</button>
+      <button class="filter-btn" data-filter="9">9 класс</button>
+    </div>
+
+    <div class="grid">
+      <div class="card" data-class="7">
+        <span class="badge b7">7 класс</span>
+        <h3>Плотность вещества</h3>
+        <p class="desc">Теория простым языком, 6 задач по нарастанию (в т.ч. ОГЭ), домашний опыт с картофелем и чек-лист.</p>
+        <span class="status ready">✔ Готово</span>
+        <a class="btn btn-go" href="plotnost/">Открыть тетрадь →</a>
+      </div>
+
+      <div class="card" data-class="7">
+        <span class="badge b7">7 класс</span>
+        <h3>Скорость</h3>
+        <p class="desc">Равномерное и неравномерное движение, задачи на график.</p>
+        <span class="status soon">🔜 Скоро</span>
+        <span class="btn btn-soon">В работе</span>
+      </div>
+
+      <div class="card" data-class="7">
+        <span class="badge b7">7 класс</span>
+        <h3>Давление</h3>
+        <p class="desc">Твёрдые тела, жидкости, газы. Закон Паскаля.</p>
+        <span class="status soon">🔜 Скоро</span>
+        <span class="btn btn-soon">В работе</span>
+      </div>
+
+      <div class="card" data-class="8">
+        <span class="badge b8">8 класс</span>
+        <h3>Тепловые явления</h3>
+        <p class="desc">Количество теплоты, плавление, парообразование.</p>
+        <span class="status soon">🔜 Скоро</span>
+        <span class="btn btn-soon">В работе</span>
+      </div>
+
+      <div class="card" data-class="8">
+        <span class="badge b8">8 класс</span>
+        <h3>Электричество</h3>
+        <p class="desc">Закон Ома, мощность тока, соединения проводников.</p>
+        <span class="status soon">🔜 Скоро</span>
+        <span class="btn btn-soon">В работе</span>
+      </div>
+
+      <div class="card" data-class="9">
+        <span class="badge b9">9 класс</span>
+        <h3>Сила тяжести</h3>
+        <p class="desc">Вес тела, невесомость, задачи ОГЭ.</p>
+        <span class="status soon">🔜 Скоро</span>
+        <span class="btn btn-soon">В работе</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <a href="../">← На главную</a> · <a href="https://vk.ru/9oge_physics">Сообщество в VK</a><br>
+    © Надежда Владимировна Высочкина
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.filter-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var f = btn.dataset.filter;
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.card').forEach(function(c){
+        c.style.display = (f==='all' || c.dataset.class===f) ? '' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>
