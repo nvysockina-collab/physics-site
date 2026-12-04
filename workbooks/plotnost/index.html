@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Рабочая тетрадь — Плотность вещества | 7 класс</title>
     <style>
+        /* Базовые настройки */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { 
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
@@ -13,6 +14,8 @@
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
             padding: 20px; 
         }
+        
+        /* Контейнер */
         .container { 
             max-width: 900px; 
             margin: 0 auto; 
@@ -21,6 +24,8 @@
             box-shadow: 0 20px 60px rgba(0,0,0,0.3); 
             overflow: hidden; 
         }
+        
+        /* Шапка */
         .header { 
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
             color: white; 
@@ -30,9 +35,10 @@
         .header h1 { font-size: 2.5em; margin-bottom: 10px; }
         .header .subtitle { font-size: 1.2em; opacity: 0.9; }
         
+        /* Основной контент */
         .content { padding: 40px; }
         
-        /* Стили для секций */
+        /* Секции */
         .section { 
             margin-bottom: 40px; 
             padding: 30px; 
@@ -44,7 +50,7 @@
         .section-vladet { background: #fff3e0 !important; border-left-color: #ff9800; }
         .section-reflexia { background: #f3e5f5 !important; border-left-color: #9c27b0; }
 
-        /* Заголовки секций */
+        /* Заголовки разделов (Важно: добавлен жесткий стиль) */
         .section h2 { 
             font-size: 1.8em; 
             margin-bottom: 20px; 
@@ -52,19 +58,23 @@
             align-items: center; 
             gap: 10px; 
             color: #2c3e50 !important;
+            text-transform: uppercase; /* Делает заголовки крупными */
+            letter-spacing: 1px;
         }
         
-        /* Текстовые блоки */
+        /* Карточки теории */
         .theory-box { 
             background: white; 
             padding: 20px; 
             border-radius: 10px; 
             margin: 15px 0; 
             box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
-            text-align: left; /* Выравнивание по левому краю для читаемости */
+            text-align: left; /* Выравнивание текста по левому краю */
         }
         .theory-box h3 { margin-bottom: 10px; color: #2c3e50; }
+        .theory-box p { margin-bottom: 10px; }
         
+        /* Формула */
         .formula { 
             background: #fff9c4; 
             padding: 20px; 
@@ -77,6 +87,7 @@
             color: #2c3e50 !important; 
         }
         
+        /* Примеры */
         .example-box { 
             background: #f1f8e9; 
             padding: 15px; 
@@ -86,7 +97,7 @@
         }
         .example-box h3 { margin-bottom: 10px; }
 
-        /* Вопросы и задачи */
+        /* Блоки вопросов */
         .question-box { 
             background: white; 
             padding: 15px; 
@@ -111,6 +122,7 @@
             flex-shrink: 0;
         }
         
+        /* Поле для ответа */
         .answer-space { 
             background: #f5f5f5; 
             padding: 20px; 
@@ -121,30 +133,15 @@
             width: 100%;
         }
 
-        /* Таблица */
-        table { 
-            width: 100%; 
-            border-collapse: collapse; 
-            margin: 20px 0; 
-            background: white; 
-            border-radius: 8px; 
-            overflow: hidden; 
-        }
+        /* Таблицы и списки */
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; background: white; border-radius: 8px; overflow: hidden; }
         th, td { padding: 12px; text-align: left; border: 1px solid #e0e0e0; }
         th { background: #ff9800; color: white; font-weight: bold; }
 
-        /* Кнопки и прочее */
-        .btn { 
-            display: inline-block; 
-            background: white; 
-            color: #667eea; 
-            padding: 12px 30px; 
-            border-radius: 30px; 
-            text-decoration: none; 
-            font-weight: bold; 
-            margin-top: 15px; 
-        }
+        /* Кнопки */
+        .btn { display: inline-block; background: white; color: #667eea; padding: 12px 30px; border-radius: 30px; text-decoration: none; font-weight: bold; margin-top: 15px; }
         
+        /* Адаптивность */
         @media print { 
             body { background: white; padding: 0; } 
             .container { box-shadow: none; } 
@@ -172,15 +169,14 @@
                 <button onclick="window.print()" style="display: inline-block; background: #10b981; color: white; padding: 10px 20px; border-radius: 30px; border: none; font-weight: bold; cursor: pointer; font-size: 1em;">📄 Скачать PDF</button>
             </div>
 
-            <!-- БЛОК ЗНАТЬ (Исправлен) -->
+            <!-- БЛОК ЗНАТЬ (Добавлен заголовок) -->
             <div class="section section-znat">
-                <!-- Добавлен заголовок, которого не хватало -->
                 <h2><span class="icon">🧠</span> ЗНАТЬ</h2> 
                 
                 <div class="theory-box">
                     <h3>Что такое плотность?</h3>
                     <p><strong>Плотность</strong> — это физическая величина, которая показывает, какая масса вещества содержится в единице объёма.</p>
-                    <p style="margin-top: 15px;">Проще говоря: плотность отвечает на вопрос «насколько плотно упаковано вещество».</p>
+                    <p>Проще говоря: плотность отвечает на вопрос «насколько плотно упаковано вещество».</p>
                 </div>
                 
                 <div class="formula">ρ = m / V</div>
@@ -189,14 +185,14 @@
                 <div class="theory-box">
                     <h3>Единицы измерения</h3>
                     <p>В системе СИ плотность измеряется в <strong>кг/м³</strong>.</p>
-                    <p style="margin-top: 10px;">Но в задачах часто встречается <strong>г/см³</strong>.</p>
-                    <p style="margin-top: 10px; font-weight: bold;">Запомни: 1 г/см³ = 1000 кг/м³</p>
+                    <p>Но в задачах часто встречается <strong>г/см³</strong>.</p>
+                    <p style="font-weight: bold;">Запомни: 1 г/см³ = 1000 кг/м³</p>
                 </div>
                 
                 <div class="example-box">
                     <h3>💡 Бытовые примеры</h3>
                     <p><strong>Пример 1:</strong> Почему лёд плавает на воде? Потому что плотность льда (900 кг/м³) меньше плотности воды (1000 кг/м³).</p>
-                    <p style="margin-top: 10px;"><strong>Пример 2:</strong> Масло плавает на поверхности воды, потому что его плотность (около 900 кг/м³) меньше плотности воды.</p>
+                    <p><strong>Пример 2:</strong> Масло плавает на поверхности воды, потому что его плотность (около 900 кг/м³) меньше плотности воды.</p>
                 </div>
                 
                 <h3 style="margin-top: 30px; margin-bottom: 15px;">✅ Проверь себя</h3>
@@ -232,13 +228,13 @@
                 <div class="task">
                     <div class="task-header"><span class="task-number">Задача 1</span><span class="task-difficulty">⭐ По образцу</span></div>
                     <p><strong>Условие:</strong> Масса алюминиевого бруска 540 г, его объём 200 см³. Найди плотность алюминия.</p>
-                    <div class="solution-box"><strong>Решение по образцу:</strong><p style="margin-top: 10px;"><strong>Дано:</strong> m = 540 г, V = 200 см³</p><p style="margin-top: 10px;"><strong>Найти:</strong> ρ — ?</p><p style="margin-top: 10px;"><strong>Формула:</strong> ρ = m / V</p><p style="margin-top: 10px;"><strong>Решение:</strong> ρ = 540 / 200 = 2,7 г/см³ = 2700 кг/м³</p><p style="margin-top: 10px;"><strong>Ответ:</strong> ρ = 2,7 г/см³ = 2700 кг/м³</p></div>
+                    <div class="solution-box"><strong>Решение по образцу:</strong><p><strong>Дано:</strong> m = 540 г, V = 200 см³</p><p><strong>Найти:</strong> ρ — ?</p><p><strong>Формула:</strong> ρ = m / V</p><p><strong>Решение:</strong> ρ = 540 / 200 = 2,7 г/см³ = 2700 кг/м³</p><p><strong>Ответ:</strong> ρ = 2,7 г/см³ = 2700 кг/м³</p></div>
                 </div>
 
                 <div class="task">
                     <div class="task-header"><span class="task-number">Задача 2</span><span class="task-difficulty">⭐ По образцу</span></div>
                     <p><strong>Условие:</strong> Объём стальной детали 50 см³. Плотность стали 7800 кг/м³. Найди массу детали.</p>
-                    <div class="solution-box"><strong>Решение по образцу:</strong><p style="margin-top: 10px;"><strong>Дано:</strong> V = 50 см³ = 0,00005 м³, ρ = 7800 кг/м³</p><p style="margin-top: 10px;"><strong>Найти:</strong> m — ?</p><p style="margin-top: 10px;"><strong>Формула:</strong> m = ρ · V</p><p style="margin-top: 10px;"><strong>Решение:</strong> m = 7800 · 0,00005 = 0,39 кг = 390 г</p><p style="margin-top: 10px;"><strong>Ответ:</strong> m = 390 г</p></div>
+                    <div class="solution-box"><strong>Решение по образцу:</strong><p><strong>Дано:</strong> V = 50 см³ = 0,00005 м³, ρ = 7800 кг/м³</p><p><strong>Найти:</strong> m — ?</p><p><strong>Формула:</strong> m = ρ · V</p><p><strong>Решение:</strong> m = 7800 · 0,00005 = 0,39 кг = 390 г</p><p><strong>Ответ:</strong> m = 390 г</p></div>
                 </div>
 
                 <div class="task">
@@ -275,11 +271,11 @@
                 <div class="experiment-box">
                     <h3>🧪 Опыт: «Плотность картофеля»</h3>
                     <div class="materials-list"><h4>📋 Материалы:</h4><ul><li>Картофелина (или яблоко / пластилин)</li><li>Мерный стакан с делениями</li><li>Вода</li><li>Кухонные весы (или монеты: 1 рубль ≈ 7 г)</li><li>Нитка</li><li>Калькулятор</li></ul></div>
-                    <h4 style="margin-top: 20px; margin-bottom: 15px;">📝 Шаги:</h4>
+                    <h4>📝 Шаги:</h4>
                     <ol class="steps-list"><li>Взвесь картофелину, запиши массу m в г.</li><li>Налей воду до отметки, запиши V₁.</li><li>Привяжи нитку и полностью опусти картофелину в воду.</li><li>Запиши новый уровень V₂.</li><li>Вычисли объём V = V₂ − V₁ (1 мл = 1 см³).</li><li>Вычисли ρ = m / V в г/см³.</li><li>Переведи в кг/м³ (умножь на 1000).</li></ol>
-                    <h4 style="margin-top: 20px; margin-bottom: 15px;">📊 Таблица результатов:</h4>
+                    <h4>📊 Таблица результатов:</h4>
                     <table><tr><th>Величина</th><th>Значение</th><th>Единицы</th></tr><tr><td>Масса m</td><td></td><td>г</td></tr><tr><td>Начальный объём V₁</td><td></td><td>мл (см³)</td></tr><tr><td>Конечный объём V₂</td><td></td><td>мл (см³)</td></tr><tr><td>Объём V = V₂ − V₁</td><td></td><td>см³</td></tr><tr><td>Плотность ρ = m/V</td><td></td><td>г/см³</td></tr><tr><td>Плотность в СИ</td><td></td><td>кг/м³</td></tr></table>
-                    <h4 style="margin-top: 20px; margin-bottom: 15px;">🤔 Вопросы для вывода:</h4>
+                    <h4>🤔 Вопросы для вывода:</h4>
                     <div class="question-box">
                         <span class="number">1</span>
                         <div style="flex: 1;">
@@ -321,17 +317,17 @@
             </div>
 
             <!-- ОТВЕТЫ -->
-            <div class="answers-section">
-                <h2>📝 Ответы для самопроверки</h2>
+            <div class="answers-section" style="background: #e8eaf6; padding: 30px; border-radius: 15px; margin-top: 40px; border-left: 5px solid #3f51b5;">
+                <h2 style="color: #3f51b5;">📝 Ответы для самопроверки</h2>
                 <p style="margin-bottom: 20px; font-style: italic;">Смотри только после решения!</p>
-                <div class="answer-item"><strong>Вопрос 1:</strong> Плотность показывает массу вещества в единице объёма.</div>
-                <div class="answer-item"><strong>Вопрос 2:</strong> Умножить на 1000. Пример: 2,7 г/см³ = 2700 кг/м³.</div>
-                <div class="answer-item"><strong>Вопрос 3:</strong> Плотность дерева (~500) меньше воды (1000) — плавает; железа (7800) больше — тонет.</div>
-                <div class="answer-item"><strong>Задача 3:</strong> ρ = 890/100 = 8,9 г/см³ = 8900 кг/м³ — медь.</div>
-                <div class="answer-item"><strong>Задача 4:</strong> 50 г → 500 кг/м³ (дерево); 270 г → 2700 (алюминий); 780 г → 7800 (железо).</div>
-                <div class="answer-item"><strong>Задача 5:</strong> ρ = 780/100 = 7,8 г/см³ = 7800 кг/м³ — железо.</div>
-                <div class="answer-item"><strong>Задача 6:</strong> Сплошная масса = 7000·0,005 = 35 кг. Реально 30 кг &lt; 35 → есть пустоты.</div>
-                <div class="answer-item"><strong>Задача ОГЭ:</strong> m_воды = 1000·0,0005 = 0,5 кг = 500 г. Всего = 135 + 500 = 635 г.</div>
+                <div class="answer-item" style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0;"><strong>Вопрос 1:</strong> Плотность показывает массу вещества в единице объёма.</div>
+                <div class="answer-item" style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0;"><strong>Вопрос 2:</strong> Умножить на 1000. Пример: 2,7 г/см³ = 2700 кг/м³.</div>
+                <div class="answer-item" style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0;"><strong>Вопрос 3:</strong> Плотность дерева (~500) меньше воды (1000) — плавает; железа (7800) больше — тонет.</div>
+                <div class="answer-item" style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0;"><strong>Задача 3:</strong> ρ = 890/100 = 8,9 г/см³ = 8900 кг/м³ — медь.</div>
+                <div class="answer-item" style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0;"><strong>Задача 4:</strong> 50 г → 500 кг/м³ (дерево); 270 г → 2700 (алюминий); 780 г → 7800 (железо).</div>
+                <div class="answer-item" style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0;"><strong>Задача 5:</strong> ρ = 780/100 = 7,8 г/см³ = 7800 кг/м³ — железо.</div>
+                <div class="answer-item" style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0;"><strong>Задача 6:</strong> Сплошная масса = 7000·0,005 = 35 кг. Реально 30 кг < 35 → есть пустоты.</div>
+                <div class="answer-item" style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0;"><strong>Задача ОГЭ:</strong> m_воды = 1000·0,0005 = 0,5 кг = 500 г. Всего = 135 + 500 = 635 г.</div>
             </div>
 
             <!-- CTA -->
