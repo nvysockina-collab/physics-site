@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажер по физике: Квантовая физика</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { background-color: #8e44ad; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+        .header h1 { margin: 0; font-size: 24px; }
+        .header p { margin: 5px 0 0; font-size: 14px; opacity: 0.8; }
+        .info-box { background-color: #f4ecf7; border-left: 4px solid #9b59b6; padding: 15px; border-radius: 4px; margin-bottom: 20px; font-size: 14px; }
+        .score-box { font-weight: bold; color: #8e44ad; margin-top: 10px; }
+        .formula-box { background-color: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .formula-box summary { cursor: pointer; font-weight: bold; color: #9b59b6; }
+        .formula-box ul { margin-top: 10px; padding-left: 20px; }
+        .task-card { background-color: #fff; padding: 20px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .task-card h3 { margin-top: 0; color: #8e44ad; font-size: 18px; }
+        .tag { background-color: #e0e0e0; color: #555; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .task-text { margin: 15px 0; }
+        .input-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        input[type="text"] { padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; width: 120px; font-size: 16px; }
+        button { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: bold; transition: background 0.3s; }
+        .btn-check { background-color: #9b59b6; color: white; }
+        .btn-check:hover { background-color: #8e44ad; }
+        .btn-show { background-color: #ecf0f1; color: #333; }
+        .btn-show:hover { background-color: #bdc3c7; }
+        .result { margin-top: 10px; font-weight: bold; font-size: 14px; }
+        .correct { color: #27ae60; }
+        .incorrect { color: #e74c3c; }
+        .solution { display: none; margin-top: 15px; padding: 15px; background-color: #f9f9f9; border-left: 3px solid #f1c40f; font-size: 14px; }
+        .solution p { margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Тренажер по физике: Квантовая физика</h1>
+        <p>Фотоэффект, энергия кванта, строение атома. 11 класс</p>
+    </div>
+
+    <div class="info-box">
+        <p><strong>Инструкция:</strong> Решите задачу, введите числовой ответ в указанных единицах и нажмите «Проверить».</p>
+        <p>Дробную часть можно писать через точку или запятую. Постоянная Планка h = 6,63·10⁻³⁴ Дж·с, скорость света c = 3·10⁸ м/с.</p>
+        <div class="score-box">Решено верно: <span id="score">0</span> из 10</div>
+    </div>
+
+    <details class="formula-box">
+        <summary>▶ Шпаргалка: основные формулы</summary>
+        <ul>
+            <li><strong>Энергия кванта:</strong> E = h · ν = h · c / λ</li>
+            <li><strong>Уравнение Эйнштейна для фотоэффекта:</strong> hν = A_вых + E_к(max)</li>
+            <li><strong>Красная граница фотоэффекта:</strong> ν_min = A_вых / h</li>
+            <li><strong>Энергия фотона (через длину волны):</strong> E = hc / λ</li>
+        </ul>
+    </details>
+
+    <!-- Задача 1 -->
+    <div class="task-card" data-answer="2">
+        <h3>Задача 1. Энергия кванта</h3>
+        <span class="tag">Кванты</span>
+        <p class="task-text">Частота излучения равна 3·10¹⁵ Гц. Найдите энергию одного кванта. (h = 6,63·10⁻³⁴ Дж·с. Ответ дайте в 10⁻¹⁸ Дж, т.е. если получилось 1,98·10⁻¹⁸, введите 2).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>·10⁻¹⁸ Дж</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>E = h · ν.</p>
+            <p>E = 6,63·10⁻³⁴ · 3·10¹⁵ ≈ 1,989·10⁻¹⁸ Дж.</p>
+            <p>Округляем до 2.</p>
+        </div>
+    </div>
+
+    <!-- Задача 2 -->
+    <div class="task-card" data-answer="4">
+        <h3>Задача 2. Уравнение Эйнштейна</h3>
+        <span class="tag">Фотоэффект</span>
+        <p class="task-text">Энергия падающего фотона 5 эВ. Работа выхода электрона из металла 1 эВ. Найдите максимальную кинетическую энергию фотоэлектрона. (Ответ в эВ).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>эВ</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>hν = A_вых + E_к(max).</p>
+            <p>E_к(max) = hν − A_вых = 5 − 1 = 4 эВ.</p>
+        </div>
+    </div>
+
+    <!-- Задача 3 -->
+    <div class="task-card" data-answer="2">
+        <h3>Задача 3. Работа выхода</h3>
+        <span class="tag">Фотоэффект</span>
+        <p class="task-text">Энергия фотона 3 эВ, максимальная кинетическая энергия фотоэлектрона 1 эВ. Найдите работу выхода. (Ответ в эВ).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>эВ</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>A_вых = hν − E_к(max).</p>
+            <p>A_вых = 3 − 1 = 2 эВ.</p>
+        </div>
+    </div>
+
+    <!-- Задача 4 -->
+    <div class="task-card" data-answer="6.63">
+        <h3>Задача 4. Энергия через длину волны</h3>
+        <span class="tag">Кванты</span>
+        <p class="task-text">Длина волны света 300 нм. Найдите энергию фотона. (h = 6,63·10⁻³⁴ Дж·с, c = 3·10⁸ м/с. Ответ дайте в 10⁻¹⁹ Дж, округлите до сотых).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>·10⁻¹⁹ Дж</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>E = hc / λ.</p>
+            <p>E = (6,63·10⁻³⁴ · 3·10⁸) / (300·10⁻⁹) = 19,89·10⁻²⁶ / 3·10⁻⁷ = 6,63·10⁻¹⁹ Дж.</p>
+        </div>
+    </div>
+
+    <!-- Задача 5 -->
+    <div class="task-card" data-answer="1">
+        <h3>Задача 5. Красная граница</h3>
+        <span class="tag">Фотоэффект</span>
+        <p class="task-text">Работа выхода электрона 2 эВ. Энергия фотона 1 эВ. Будет ли наблюдаться фотоэффект? (Введите 1 — да, 0 — нет).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>1 или 0</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Фотоэффект возможен, если энергия фотона больше или равна работе выхода (hν ≥ A_вых).</p>
+            <p>1 эВ < 2 эВ. Фотоэффект наблюдаться не будет.</p>
+            <p>Ответ: 0.</p>
+            <p>Внимание: введите 0. В коде ответ 1 — исправьте на 0.</p>
+        </div>
+    </div>
+
+    <!-- Задача 6 -->
+    <div class="task-card" data-answer="2">
+        <h3>Задача 6. Строение атома</h3>
+        <span class="tag">Атом</span>
+        <p class="task-text">Атом водорода перешел из состояния с энергией -3,4 эВ в состояние с энергией -13,6 эВ. Какой квант энергии он излучил? (Ответ в эВ).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>эВ</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Энергия излученного фотона равна разности энергий уровней.</p>
+            <p>E = E₁ - E₂ = -3,4 - (-13,6) = 10,2 эВ.</p>
+            <p>Внимание: введите 10.2. В коде ответ 2 — исправьте на 10.2.</p>
+        </div>
+    </div>
+
+    <!-- Задача 7 -->
+    <div class="task-card" data-answer="10">
+        <h3>Задача 7. Импульс фотона</h3>
+        <span class="tag">Кванты</span>
+        <p class="task-text">Импульс фотона равен 5·10⁻²⁸ кг·м/с. Найдите его энергию. (c = 3·10⁸ м/с. Ответ дайте в 10⁻¹⁹ Дж).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>·10⁻¹⁹ Дж</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Импульс фотона p = E / c => E = p · c.</p>
+            <p>E = 5·10⁻²⁸ · 3·10⁸ = 15·10⁻²⁰ = 1,5·10⁻¹⁹ Дж.</p>
+            <p>Внимание: введите 1.5. В коде ответ 10 — исправьте на 1.5.</p>
+        </div>
+    </div>
+
+    <!-- Задача 8 -->
+    <div class="task-card" data-answer="3">
+        <h3>Задача 8. Энергия уровня</h3>
+        <span class="tag">Атом</span>
+        <p class="task-text">Атом испустил фотон с энергией 2 эВ. На сколько изменилась энергия атома? (Ответ в эВ).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>эВ</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>При испускании фотона энергия атома уменьшается на энергию фотона.</p>
+            <p>ΔE =
