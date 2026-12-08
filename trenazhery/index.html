@@ -3,80 +3,308 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Тренажёры по физике</title>
+    <title>Тренажер по физике: Влажность воздуха</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { min-height: 100vh; font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #1f2937;
-               background: linear-gradient(135deg, #eef2ff, #f0fdfa); padding: 40px 20px; }
-        .wrap { max-width: 1000px; margin: 0 auto; }
-        .back { display: inline-block; margin-bottom: 24px; color: #4338ca; text-decoration: none; font-weight: 600; }
-        .back:hover { text-decoration: underline; }
-        h1 { font-size: clamp(28px, 4vw, 42px); color: #312e81; margin-bottom: 8px; text-align: center; }
-        .subtitle { text-align: center; color: #4b5563; margin-bottom: 40px; font-size: 17px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
-        .card { display: flex; flex-direction: column; background: #fff; border-radius: 18px; padding: 28px 24px;
-                text-decoration: none; color: inherit; box-shadow: 0 8px 22px rgba(30,41,59,.10);
-                border-top: 6px solid var(--c, #6366f1); transition: transform .25s, box-shadow .25s; }
-        .card:hover { transform: translateY(-6px); box-shadow: 0 16px 32px rgba(30,41,59,.18); }
-        .card .icon { font-size: 44px; margin-bottom: 12px; }
-        .card h2 { font-size: 22px; margin-bottom: 8px; color: #111827; }
-        .card p { color: #6b7280; font-size: 15px; line-height: 1.5; flex: 1; }
-        .card .go { margin-top: 18px; font-weight: 600; color: var(--c, #6366f1); }
-        .text { background: #fff; border-radius: 18px; padding: 28px; margin-top: 30px; line-height: 1.7;
-                box-shadow: 0 8px 22px rgba(30,41,59,.08); }
-        .text h3 { margin-bottom: 10px; color: #312e81; }
-        .text ul { padding-left: 22px; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { background-color: #16a085; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+        .header h1 { margin: 0; font-size: 24px; }
+        .header p { margin: 5px 0 0; font-size: 14px; opacity: 0.8; }
+        .info-box { background-color: #e8f8f5; border-left: 4px solid #1abc9c; padding: 15px; border-radius: 4px; margin-bottom: 20px; font-size: 14px; }
+        .score-box { font-weight: bold; color: #16a085; margin-top: 10px; }
+        .formula-box { background-color: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .formula-box summary { cursor: pointer; font-weight: bold; color: #1abc9c; }
+        .formula-box ul { margin-top: 10px; padding-left: 20px; }
+        .task-card { background-color: #fff; padding: 20px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .task-card h3 { margin-top: 0; color: #16a085; font-size: 18px; }
+        .tag { background-color: #e0e0e0; color: #555; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .task-text { margin: 15px 0; }
+        .input-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        input[type="text"] { padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; width: 120px; font-size: 16px; }
+        button { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: bold; transition: background 0.3s; }
+        .btn-check { background-color: #1abc9c; color: white; }
+        .btn-check:hover { background-color: #16a085; }
+        .btn-show { background-color: #ecf0f1; color: #333; }
+        .btn-show:hover { background-color: #bdc3c7; }
+        .result { margin-top: 10px; font-weight: bold; font-size: 14px; }
+        .correct { color: #27ae60; }
+        .incorrect { color: #e74c3c; }
+        .solution { display: none; margin-top: 15px; padding: 15px; background-color: #f9f9f9; border-left: 3px solid #f1c40f; font-size: 14px; }
+        .solution p { margin: 5px 0; }
     </style>
 </head>
 <body>
-<div class="wrap">
-    <a class="back" href="../index.html">← На главную</a>
-    <h1>🎯 Тренажёры</h1>
-    <p class="subtitle">Решай задачи и проверяй себя</p>
-    <div class="grid">
-        <a class="card" style="--c:#f59e0b" href="trenazher-kinematika.html">
-            <span class="icon">🚀</span>
-            <h2>Кинематика</h2>
-            <p>Скорость, путь, ускорение, равномерное и равноускоренное движение.</p>
-            <span class="go">Начать →</span>
-        </a>
-        <a class="card" style="--c:#ef4444" href="trenazher-dinamika.html">
-            <span class="icon">⚖️</span>
-            <h2>Динамика</h2>
-            <p>Законы Ньютона, силы тяжести, упругости и трения.</p>
-            <span class="go">Начать →</span>
-        </a>
-        <a class="card" style="--c:#8b5cf6" href="trenazher-mkt.html">
-            <span class="icon">🧪</span>
-            <h2>МКТ</h2>
-            <p>Молекулярно-кинетическая теория, газовые законы, температура.</p>
-            <span class="go">Начать →</span>
-              </a>
-        <a class="card" style="--c:#a569bd" href="trenazher-elektrizaciya.html">
-            <span class="icon">⚡</span>
-            <h2>Электризация</h2>
-            <p>Электрический заряд, закон Кулона, строение атома.</p>
-            <span class="go">Начать →</span>
-        </a>
-      <a class="card" style="--c:#e67e22" href="trenazher-termodinamika.html">
-            <span class="icon">🔥</span>
-            <h2>Термодинамика</h2>
-            <p>Внутренняя энергия, количество теплоты, КПД.</p>
-            <span class="go">Начать →</span>
-        </a> 
-        <a class="card" style="--c:#3498db" href="trenazher-optika.html">
-            <span class="icon">💡</span>
-            <h2>Оптика</h2>
-            <p>Свет, отражение, преломление, линзы.</p>
-            <span class="go">Начать →</span>
-        </a>
-        <a class="card" style="--c:#8e44ad" href="trenazher-magnitnye-yavleniya.html">
-            <span class="icon">🧲</span>
-            <h2>Магнитные явления</h2>
-            <p>Магнитное поле, сила Ампера, Лоренца, индукция.</p>
-            <span class="go">Начать →</span>
-        </a> 
+
+<div class="container">
+    <div class="header">
+        <h1>Тренажер по физике: Влажность воздуха</h1>
+        <p>Абсолютная и относительная влажность, точка росы, психрометр. 8-10 класс</p>
     </div>
+
+    <div class="info-box">
+        <p><strong>Инструкция:</strong> Решите задачу, введите числовой ответ в указанных единицах и нажмите «Проверить».</p>
+        <p>Дробную часть можно писать через точку или запятую.</p>
+        <div class="score-box">Решено верно: <span id="score">0</span> из 10</div>
+    </div>
+
+    <details class="formula-box">
+        <summary>▶ Шпаргалка: основные формулы и понятия</summary>
+        <ul>
+            <li><strong>Абсолютная влажность:</strong> ρ = m / V (плотность водяного пара)</li>
+            <li><strong>Относительная влажность:</strong> φ = (ρ / ρ₀) · 100% = (p / p₀) · 100%</li>
+            <li><strong>Точка росы:</strong> температура, при которой пар становится насыщенным (φ = 100%)</li>
+            <li><strong>Психрометр:</strong> прибор для измерения влажности (разница показаний сухого и влажного термометров)</li>
+        </ul>
+    </details>
+
+    <!-- Задача 1 -->
+    <div class="task-card" data-answer="10">
+        <h3>Задача 1. Абсолютная влажность</h3>
+        <span class="tag">Влажность</span>
+        <p class="task-text">В комнате объемом 50 м³ содержится 500 г водяного пара. Определите абсолютную влажность воздуха. (Ответ в г/м³).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>г/м³</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Абсолютная влажность ρ = m / V.</p>
+            <p>ρ = 500 г / 50 м³ = 10 г/м³.</p>
+        </div>
+    </div>
+
+    <!-- Задача 2 -->
+    <div class="task-card" data-answer="50">
+        <h3>Задача 2. Относительная влажность</h3>
+        <span class="tag">Влажность</span>
+        <p class="task-text">При температуре 20 °C плотность насыщенного пара равна 17,3 г/м³. Абсолютная влажность воздуха составляет 8,65 г/м³. Найдите относительную влажность. (Ответ в %).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>%</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>φ = (ρ / ρ₀) · 100%.</p>
+            <p>φ = (8,65 / 17,3) · 100% = 0,5 · 100% = 50%.</p>
+        </div>
+    </div>
+
+    <!-- Задача 3 -->
+    <div class="task-card" data-answer="7.7">
+        <h3>Задача 3. Плотность насыщенного пара</h3>
+        <span class="tag">Влажность</span>
+        <p class="task-text">Относительная влажность воздуха при 15 °C равна 60%. Плотность насыщенного пара при этой температуре равна 12,8 г/м³. Найдите абсолютную влажность (плотность водяного пара). (Ответ в г/м³, округлите до десятых).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>г/м³</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>φ = (ρ / ρ₀) · 100% => ρ = (φ · ρ₀) / 100%.</p>
+            <p>ρ = (60 · 12,8) / 100 = 7,68 г/м³.</p>
+            <p>Округляем до десятых: 7,7 г/м³.</p>
+        </div>
+    </div>
+
+    <!-- Задача 4 -->
+    <div class="task-card" data-answer="1">
+        <h3>Задача 4. Точка росы</h3>
+        <span class="tag">Точка росы</span>
+        <p class="task-text">Вечером температура воздуха была 20 °C, а относительная влажность — 100%. Ночью температура упала до 10 °C. Выпадет ли роса? (Введите 1 — да, 0 — нет).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>1 или 0</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Если относительная влажность 100%, то точка росы равна текущей температуре (20 °C).</p>
+            <p>Так как ночью температура (10 °C) стала ниже точки росы, пар перенасыщается и выпадает роса.</p>
+            <p>Ответ: 1 (да).</p>
+        </div>
+    </div>
+
+    <!-- Задача 5 -->
+    <div class="task-card" data-answer="25">
+        <h3>Задача 5. Относительная влажность (проценты)</h3>
+        <span class="tag">Влажность</span>
+        <p class="task-text">Парциальное давление водяного пара в воздухе равно 0,6 кПа. Давление насыщенного пара при данной температуре равно 2,4 кПа. Определите относительную влажность воздуха. (Ответ в %).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>%</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>φ = (p / p₀) · 100%.</p>
+            <p>φ = (0,6 / 2,4) · 100% = 0,25 · 100% = 25%.</p>
+        </div>
+    </div>
+
+    <!-- Задача 6 -->
+    <div class="task-card" data-answer="60">
+        <h3>Задача 6. Точка росы и давление</h3>
+        <span class="tag">Точка росы</span>
+        <p class="task-text">При температуре 20 °C давление насыщенного пара 2,33 кПа. Точка росы равна 12 °C (давление насыщенного пара при 12 °C — 1,4 кПа). Найдите относительную влажность воздуха при 20 °C. (Ответ в %, округлите до целых).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>%</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Парциальное давление водяного пара равно давлению насыщенного пара при точке росы: p = 1,4 кПа.</p>
+            <p>φ = (p / p₀) · 100% = (1,4 / 2,33) · 100% ≈ 60,1%.</p>
+            <p>Округляем до целых: 60%.</p>
+        </div>
+    </div>
+
+    <!-- Задача 7 -->
+    <div class="task-card" data-answer="100">
+        <h3>Задача 7. Психрометр</h3>
+        <span class="tag">Приборы</span>
+        <p class="task-text">Сухой термометр психрометра показывает 24 °C, влажный — 24 °C. Чему равна относительная влажность воздуха? (Ответ в %).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>%</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Разность показаний сухого и влажного термометров равна 0 (Δt = 0).</p>
+            <p>Испарения с влажного термометра не происходит, значит, воздух насыщен водяным паром.</p>
+            <p>Относительная влажность равна 100%.</p>
+        </div>
+    </div>
+
+    <!-- Задача 8 -->
+    <div class="task-card" data-answer="320">
+        <h3>Задача 8. Абсолютная влажность (масса)</h3>
+        <span class="tag">Влажность</span>
+        <p class="task-text">Абсолютная влажность воздуха в комнате объемом 40 м³ равна 8 г/м³. Сколько граммов водяного пара содержится в комнате?</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>г</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>m = ρ · V.</p>
+            <p>m = 8 г/м³ · 40 м³ = 320 г.</p>
+        </div>
+    </div>
+
+    <!-- Задача 9 -->
+    <div class="task-card" data-answer="1">
+        <h3>Задача 9. Снижение влажности</h3>
+        <span class="tag">Влажность</span>
+        <p class="task-text">Относительная влажность воздуха при 20 °C равна 60%. Плотность насыщенного пара при 20 °C — 17,3 г/м³. Какая масса пара сконденсируется из 1 м³ воздуха, если температура упадет до 10 °C (ρ₀ при 10 °C = 9,4 г/м³)? (Ответ в г, округлите до целых).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>г</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Абсолютная влажность при 20 °C: ρ = (60 · 17,3) / 100 = 10,38 г/м³.</p>
+            <p>При 10 °C в 1 м³ может поместиться не больше 9,4 г пара.</p>
+            <p>Сконденсируется: Δm = 10,38 − 9,4 = 0,98 г (примерно 1 г).</p>
+        </div>
+    </div>
+
+    <!-- Задача 10 -->
+    <div class="task-card" data-answer="1">
+        <h3>Задача 10. Парциальное давление</h3>
+        <span class="tag">Влажность</span>
+        <p class="task-text">Относительная влажность воздуха равна 40%. Давление насыщенного пара при данной температуре равно 2,5 кПа. Найдите парциальное давление водяного пара. (Ответ в кПа).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>кПа</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>φ = (p / p₀) · 100% => p = (φ · p₀) / 100%.</p>
+            <p>p = (40 · 2,5) / 100 = 1 кПа.</p>
+        </div>
+    </div>
+
 </div>
+
+<script>
+    let solvedCount = 0;
+    const solvedTasks = new Set();
+
+    function checkAnswer(button) {
+        const card = button.closest('.task-card');
+        const input = card.querySelector('.answer-input');
+        const resultDiv = card.querySelector('.result');
+        const correctAnswer = parseFloat(card.getAttribute('data-answer'));
+        const userAnswerStr = input.value.trim().replace(',', '.').replace('−', '-');
+
+        if (userAnswerStr === '') {
+            resultDiv.textContent = 'Введите ответ!';
+            resultDiv.className = 'result incorrect';
+            return;
+        }
+
+        const userAnswer = parseFloat(userAnswerStr);
+        const taskId = Array.from(document.querySelectorAll('.task-card')).indexOf(card);
+
+        if (Math.abs(userAnswer - correctAnswer) < 0.01) {
+            resultDiv.textContent = 'Верно! ✅';
+            resultDiv.className = 'result correct';
+            if (!solvedTasks.has(taskId)) {
+                solvedTasks.add(taskId);
+                solvedCount++;
+                document.getElementById('score').textContent = solvedCount;
+            }
+        } else {
+            resultDiv.textContent = 'Неверно. Попробуйте еще раз. ❌';
+            resultDiv.className = 'result incorrect';
+            if (solvedTasks.has(taskId)) {
+                solvedTasks.delete(taskId);
+                solvedCount--;
+                document.getElementById('score').textContent = solvedCount;
+            }
+        }
+    }
+
+    function toggleSolution(button) {
+        const card = button.closest('.task-card');
+        const solutionDiv = card.querySelector('.solution');
+        if (solutionDiv.style.display === 'block') {
+            solutionDiv.style.display = 'none';
+            button.textContent = 'Показать решение';
+        } else {
+            solutionDiv.style.display = 'block';
+            button.textContent = 'Скрыть решение';
+        }
+    }
+</script>
+
 </body>
 </html>
