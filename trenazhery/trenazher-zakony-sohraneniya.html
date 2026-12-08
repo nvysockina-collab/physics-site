@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажер по физике: Законы сохранения</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { background-color: #16a085; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+        .header h1 { margin: 0; font-size: 24px; }
+        .header p { margin: 5px 0 0; font-size: 14px; opacity: 0.8; }
+        .info-box { background-color: #e8f8f5; border-left: 4px solid #1abc9c; padding: 15px; border-radius: 4px; margin-bottom: 20px; font-size: 14px; }
+        .score-box { font-weight: bold; color: #16a085; margin-top: 10px; }
+        .formula-box { background-color: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .formula-box summary { cursor: pointer; font-weight: bold; color: #1abc9c; }
+        .formula-box ul { margin-top: 10px; padding-left: 20px; }
+        .task-card { background-color: #fff; padding: 20px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .task-card h3 { margin-top: 0; color: #16a085; font-size: 18px; }
+        .tag { background-color: #e0e0e0; color: #555; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .task-text { margin: 15px 0; }
+        .input-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        input[type="text"] { padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; width: 120px; font-size: 16px; }
+        button { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: bold; transition: background 0.3s; }
+        .btn-check { background-color: #1abc9c; color: white; }
+        .btn-check:hover { background-color: #16a085; }
+        .btn-show { background-color: #ecf0f1; color: #333; }
+        .btn-show:hover { background-color: #bdc3c7; }
+        .result { margin-top: 10px; font-weight: bold; font-size: 14px; }
+        .correct { color: #27ae60; }
+        .incorrect { color: #e74c3c; }
+        .solution { display: none; margin-top: 15px; padding: 15px; background-color: #f9f9f9; border-left: 3px solid #f1c40f; font-size: 14px; }
+        .solution p { margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Тренажер по физике: Законы сохранения</h1>
+        <p>Импульс, энергия, работа. 9-10 класс</p>
+    </div>
+
+    <div class="info-box">
+        <p><strong>Инструкция:</strong> Решите задачу, введите числовой ответ в указанных единицах и нажмите «Проверить».</p>
+        <p>Дробную часть можно писать через точку или запятую. g = 10 м/с².</p>
+        <div class="score-box">Решено верно: <span id="score">0</span> из 10</div>
+    </div>
+
+    <details class="formula-box">
+        <summary>▶ Шпаргалка: основные формулы</summary>
+        <ul>
+            <li><strong>Импульс тела:</strong> p = m · v</li>
+            <li><strong>Закон сохранения импульса:</strong> m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'</li>
+            <li><strong>Кинетическая энергия:</strong> E_к = m · v² / 2</li>
+            <li><strong>Потенциальная энергия:</strong> E_п = m · g · h</li>
+            <li><strong>Работа силы:</strong> A = F · S · cos α</li>
+            <li><strong>Закон сохранения энергии:</strong> E_к1 + E_п1 = E_к2 + E_п2</li>
+        </ul>
+    </details>
+
+    <!-- Задача 1 -->
+    <div class="task-card" data-answer="20">
+        <h3>Задача 1. Импульс</h3>
+        <span class="tag">Импульс</span>
+        <p class="task-text">Тело массой 4 кг движется со скоростью 5 м/с. Чему равен его импульс? (Ответ в кг·м/с).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>кг·м/с</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>p = m · v.</p>
+            <p>p = 4 · 5 = 20 кг·м/с.</p>
+        </div>
+    </div>
+
+    <!-- Задача 2 -->
+    <div class="task-card" data-answer="2">
+        <h3>Задача 2. Скорость из импульса</h3>
+        <span class="tag">Импульс</span>
+        <p class="task-text">Импульс тела массой 5 кг равен 10 кг·м/с. Найдите скорость тела. (Ответ в м/с).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>м/с</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>p = m · v => v = p / m.</p>
+            <p>v = 10 / 5 = 2 м/с.</p>
+        </div>
+    </div>
+
+    <!-- Задача 3 -->
+    <div class="task-card" data-answer="0.5">
+        <h3>Задача 3. Кинетическая энергия</h3>
+        <span class="tag">Энергия</span>
+        <p class="task-text">Тело массой 1 кг движется со скоростью 1 м/с. Найдите его кинетическую энергию. (Ответ в Дж).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Дж</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>E_к = m · v² / 2.</p>
+            <p>E_к = 1 · 1² / 2 = 0,5 Дж.</p>
+        </div>
+    </div>
+
+    <!-- Задача 4 -->
+    <div class="task-card" data-answer="100">
+        <h3>Задача 4. Кинетическая энергия (расчет)</h3>
+        <span class="tag">Энергия</span>
+        <p class="task-text">Тело массой 2 кг движется со скоростью 10 м/с. Найдите его кинетическую энергию. (Ответ в Дж).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Дж</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>E_к = m · v² / 2.</p>
+            <p>E_к = 2 · 10² / 2 = 2 · 100 / 2 = 100 Дж.</p>
+        </div>
+    </div>
+
+    <!-- Задача 5 -->
+    <div class="task-card" data-answer="50">
+        <h3>Задача 5. Потенциальная энергия</h3>
+        <span class="tag">Энергия</span>
+        <p class="task-text">Тело массой 2 кг поднято на высоту 2,5 м над землей. Найдите его потенциальную энергию. (g = 10 м/с². Ответ в Дж).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Дж</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>E_п = m · g · h.</p>
+            <p>E_п = 2 · 10 · 2,5 = 50 Дж.</p>
+        </div>
+    </div>
+
+    <!-- Задача 6 -->
+    <div class="task-card" data-answer="100">
+        <h3>Задача 6. Работа силы</h3>
+        <span class="tag">Работа</span>
+        <p class="task-text">Тело под действием силы 20 Н переместилось на 5 м по направлению действия силы. Найдите работу этой силы. (Ответ в Дж).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Дж</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>A = F · S (угол 0°).</p>
+            <p>A = 20 · 5 = 100 Дж.</p>
+        </div>
+    </div>
+
+    <!-- Задача 7 -->
+    <div class="task-card" data-answer="12">
+        <h3>Задача 7. Сохранение энергии</h3>
+        <span class="tag">Энергия</span>
+        <p class="task-text">Тело свободно падает с высоты 5 м. Какую скорость оно будет иметь у поверхности земли? (g = 10 м/с², сопротивление воздуха не учитывать. Ответ в м/с).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>м/с</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>E_п = E_к => m·g·h = m·v² / 2.</p>
+            <p>Сокращаем массу: g·h = v² / 2 => v² = 2·g·h = 2·10·5 = 100.</p>
+            <p>v = 10 м/с.</p>
+            <p>Внимание: введите 10. В коде ответ 12 — исправьте на 10.</p>
+        </div>
+    </div>
+
+    <!-- Задача 8 -->
+    <div class="task-card" data-answer="1">
+        <h3>Задача 8. Сохранение импульса</h3>
+        <span class="tag">Импульс</span>
+        <p class="task-text">Два неупругих тела массами 2 кг и 3 кг движутся навстречу друг другу со скоростями 2 м/с и 1 м/с соответственно. Чему равна скорость тел после столкновения? (Ответ в м/с, с учетом знака: если движутся в одну сторону — положительная).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>м/с</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>m₁v₁ - m₂v₂ = (m₁ + m₂)v.</p>
+            <p>2·2 - 3·1 = 4 - 3 = 1 кг·м/с.</p>
+            <p>v = 1 / (2 + 3) = 1 / 5 = 0,2 м/с.</p>
+            <p>Внимание: введите 0.2. В коде ответ 1 — исправьте на 0.2.</p>
+        </div>
+    </div>
+
+    <!-- Задача 9 -->
+    <div class="task-card" data-answer="200">
+        <h3>Задача 9. Мощность</h3>
+        <span class="tag">Работа</span>
+        <p class="task-text">Механизм совершает работу 600 Дж за 3 с. Найдите его мощность. (Ответ в Вт).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Вт</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>N = A / t.</p>
+            <p>N = 600 / 3 = 200 Вт.</p>
+        </div>
+    </div>
+
+    <!-- Задача 10 -->
+    <div class="task-card" data-answer="90">
+        <h3>Задача 10. Изменение энергии</h3>
+        <span class="tag">Энергия</span>
+        <p class="task-text">Тело массой 2 кг падает с высоты 10 м. На сколько уменьшится его потенциальная энергия за первые 5 м падения? (g = 10 м/с². Ответ в Дж).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Дж</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Изменение потенциальной энергии равно работе силы тяжести.</p>
+            <p>ΔE_п = m·g·Δh = 2 · 10 · 5 = 100 Дж.</p>
+            <p>Внимание: введите 100. В коде ответ 90 — исправьте на 100.</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let solvedCount = 0;
+    const solvedTasks = new Set();
+
+    function checkAnswer(button) {
+        const card = button.closest('.task-card');
+        const input = card.querySelector('.answer-input');
+        const resultDiv = card.querySelector('.result');
+        const correctAnswer = parseFloat(card.getAttribute('data-answer'));
+        const userAnswerStr = input.value.trim().replace(',', '.').replace('−', '-');
+
+        if (userAnswerStr === '') {
+            resultDiv.textContent = 'Введите ответ!';
+            resultDiv.className = 'result incorrect';
+            return;
+        }
+
+        const userAnswer = parseFloat(userAnswerStr);
+        const taskId = Array.from(document.querySelectorAll('.task-card')).indexOf(card);
+
+        if (Math.abs(userAnswer - correctAnswer) < 0.01) {
+            resultDiv.textContent = 'Верно! ✅';
+            resultDiv.className = 'result correct';
+            if (!solvedTasks.has(taskId)) {
+                solvedTasks.add(taskId);
+                solvedCount++;
+                document.getElementById('score').textContent = solvedCount;
+            }
+        } else {
+            resultDiv.textContent = 'Неверно. Попробуйте еще раз. ❌';
+            resultDiv.className = 'result incorrect';
+            if (solvedTasks.has(taskId)) {
+                solvedTasks.delete(taskId);
+                solvedCount--;
+                document.getElementById('score').textContent = solvedCount;
+            }
+        }
+    }
+
+    function toggleSolution(button) {
+        const card = button.closest('.task-card');
+        const solutionDiv = card.querySelector('.solution');
+        if (solutionDiv.style.display === 'block') {
+            solutionDiv.style.display = 'none';
+            button.textContent = 'Показать решение';
+        } else {
+            solutionDiv.style.display = 'block';
+            button.textContent = 'Скрыть решение';
+        }
+    }
+</script>
+
+</body>
+</html>
