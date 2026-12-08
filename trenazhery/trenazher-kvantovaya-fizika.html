@@ -135,7 +135,7 @@
     </div>
 
     <!-- Задача 5 -->
-    <div class="task-card" data-answer="1">
+    <div class="task-card" data-answer="0">
         <h3>Задача 5. Красная граница</h3>
         <span class="tag">Фотоэффект</span>
         <p class="task-text">Работа выхода электрона 2 эВ. Энергия фотона 1 эВ. Будет ли наблюдаться фотоэффект? (Введите 1 — да, 0 — нет).</p>
@@ -150,13 +150,11 @@
         <div class="solution">
             <p>Фотоэффект возможен, если энергия фотона больше или равна работе выхода (hν ≥ A_вых).</p>
             <p>1 эВ < 2 эВ. Фотоэффект наблюдаться не будет.</p>
-            <p>Ответ: 0.</p>
-            <p>Внимание: введите 0. В коде ответ 1 — исправьте на 0.</p>
         </div>
     </div>
 
     <!-- Задача 6 -->
-    <div class="task-card" data-answer="2">
+    <div class="task-card" data-answer="10.2">
         <h3>Задача 6. Строение атома</h3>
         <span class="tag">Атом</span>
         <p class="task-text">Атом водорода перешел из состояния с энергией -3,4 эВ в состояние с энергией -13,6 эВ. Какой квант энергии он излучил? (Ответ в эВ).</p>
@@ -171,12 +169,11 @@
         <div class="solution">
             <p>Энергия излученного фотона равна разности энергий уровней.</p>
             <p>E = E₁ - E₂ = -3,4 - (-13,6) = 10,2 эВ.</p>
-            <p>Внимание: введите 10.2. В коде ответ 2 — исправьте на 10.2.</p>
         </div>
     </div>
 
     <!-- Задача 7 -->
-    <div class="task-card" data-answer="10">
+    <div class="task-card" data-answer="1.5">
         <h3>Задача 7. Импульс фотона</h3>
         <span class="tag">Кванты</span>
         <p class="task-text">Импульс фотона равен 5·10⁻²⁸ кг·м/с. Найдите его энергию. (c = 3·10⁸ м/с. Ответ дайте в 10⁻¹⁹ Дж).</p>
@@ -191,12 +188,11 @@
         <div class="solution">
             <p>Импульс фотона p = E / c => E = p · c.</p>
             <p>E = 5·10⁻²⁸ · 3·10⁸ = 15·10⁻²⁰ = 1,5·10⁻¹⁹ Дж.</p>
-            <p>Внимание: введите 1.5. В коде ответ 10 — исправьте на 1.5.</p>
         </div>
     </div>
 
     <!-- Задача 8 -->
-    <div class="task-card" data-answer="3">
+    <div class="task-card" data-answer="2">
         <h3>Задача 8. Энергия уровня</h3>
         <span class="tag">Атом</span>
         <p class="task-text">Атом испустил фотон с энергией 2 эВ. На сколько изменилась энергия атома? (Ответ в эВ).</p>
@@ -210,4 +206,100 @@
         <div class="result"></div>
         <div class="solution">
             <p>При испускании фотона энергия атома уменьшается на энергию фотона.</p>
-            <p>ΔE =
+            <p>ΔE = 2 эВ.</p>
+        </div>
+    </div>
+
+    <!-- Задача 9 -->
+    <div class="task-card" data-answer="4">
+        <h3>Задача 9. Длина волны</h3>
+        <span class="tag">Кванты</span>
+        <p class="task-text">Энергия фотона 3,3·10⁻¹⁹ Дж. Найдите длину волны света. (h = 6,63·10⁻³⁴ Дж·с, c = 3·10⁸ м/с. Ответ дайте в 10⁻⁷ м, округлите до десятых).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>·10⁻⁷ м</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>E = hc / λ => λ = hc / E.</p>
+            <p>λ = (6,63·10⁻³⁴ · 3·10⁸) / 3,3·10⁻¹⁹ = 19,89·10⁻²⁶ / 3,3·10⁻¹⁹ ≈ 6,0·10⁻⁷ м.</p>
+        </div>
+    </div>
+
+    <!-- Задача 10 -->
+    <div class="task-card" data-answer="1">
+        <h3>Задача 10. Постулаты Бора</h3>
+        <span class="tag">Атом</span>
+        <p class="task-text">Атом перешел из основного состояния в возбужденное. Поглотил он квант света или излучил? (Введите 1 — поглотил, 2 — излучил).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>1 или 2</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>При переходе в состояние с большей энергией атом поглощает квант света.</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let solvedCount = 0;
+    const solvedTasks = new Set();
+
+    function checkAnswer(button) {
+        const card = button.closest('.task-card');
+        const input = card.querySelector('.answer-input');
+        const resultDiv = card.querySelector('.result');
+        const correctAnswer = parseFloat(card.getAttribute('data-answer'));
+        const userAnswerStr = input.value.trim().replace(',', '.').replace('−', '-');
+
+        if (userAnswerStr === '') {
+            resultDiv.textContent = 'Введите ответ!';
+            resultDiv.className = 'result incorrect';
+            return;
+        }
+
+        const userAnswer = parseFloat(userAnswerStr);
+        const taskId = Array.from(document.querySelectorAll('.task-card')).indexOf(card);
+
+        if (Math.abs(userAnswer - correctAnswer) < 0.01) {
+            resultDiv.textContent = 'Верно! ✅';
+            resultDiv.className = 'result correct';
+            if (!solvedTasks.has(taskId)) {
+                solvedTasks.add(taskId);
+                solvedCount++;
+                document.getElementById('score').textContent = solvedCount;
+            }
+        } else {
+            resultDiv.textContent = 'Неверно. Попробуйте еще раз. ❌';
+            resultDiv.className = 'result incorrect';
+            if (solvedTasks.has(taskId)) {
+                solvedTasks.delete(taskId);
+                solvedCount--;
+                document.getElementById('score').textContent = solvedCount;
+            }
+        }
+    }
+
+    function toggleSolution(button) {
+        const card = button.closest('.task-card');
+        const solutionDiv = card.querySelector('.solution');
+        if (solutionDiv.style.display === 'block') {
+            solutionDiv.style.display = 'none';
+            button.textContent = 'Показать решение';
+        } else {
+            solutionDiv.style.display = 'block';
+            button.textContent = 'Скрыть решение';
+        }
+    }
+</script>
+
+</body>
+</html>
