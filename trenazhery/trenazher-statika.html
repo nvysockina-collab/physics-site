@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажер по физике: Статика</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { background-color: #2c3e50; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+        .header h1 { margin: 0; font-size: 24px; }
+        .header p { margin: 5px 0 0; font-size: 14px; opacity: 0.8; }
+        .info-box { background-color: #eaecee; border-left: 4px solid #34495e; padding: 15px; border-radius: 4px; margin-bottom: 20px; font-size: 14px; }
+        .score-box { font-weight: bold; color: #2c3e50; margin-top: 10px; }
+        .formula-box { background-color: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .formula-box summary { cursor: pointer; font-weight: bold; color: #34495e; }
+        .formula-box ul { margin-top: 10px; padding-left: 20px; }
+        .task-card { background-color: #fff; padding: 20px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .task-card h3 { margin-top: 0; color: #2c3e50; font-size: 18px; }
+        .tag { background-color: #e0e0e0; color: #555; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .task-text { margin: 15px 0; }
+        .input-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        input[type="text"] { padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; width: 120px; font-size: 16px; }
+        button { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: bold; transition: background 0.3s; }
+        .btn-check { background-color: #34495e; color: white; }
+        .btn-check:hover { background-color: #2c3e50; }
+        .btn-show { background-color: #ecf0f1; color: #333; }
+        .btn-show:hover { background-color: #bdc3c7; }
+        .result { margin-top: 10px; font-weight: bold; font-size: 14px; }
+        .correct { color: #27ae60; }
+        .incorrect { color: #e74c3c; }
+        .solution { display: none; margin-top: 15px; padding: 15px; background-color: #f9f9f9; border-left: 3px solid #f1c40f; font-size: 14px; }
+        .solution p { margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Тренажер по физике: Статика</h1>
+        <p>Условия равновесия, момент силы, центр тяжести. 9-10 класс</p>
+    </div>
+
+    <div class="info-box">
+        <p><strong>Инструкция:</strong> Решите задачу, введите числовой ответ в указанных единицах и нажмите «Проверить».</p>
+        <p>Дробную часть можно писать через точку или запятую.</p>
+        <div class="score-box">Решено верно: <span id="score">0</span> из 10</div>
+    </div>
+
+    <details class="formula-box">
+        <summary>▶ Шпаргалка: основные формулы статики</summary>
+        <ul>
+            <li><strong>Момент силы:</strong> M = F · l (l — плечо силы)</li>
+            <li><strong>Правило моментов:</strong> M₁ = M₂ (или F₁ · l₁ = F₂ · l₂)</li>
+            <li><strong>Условие равновесия рычага:</strong> F₁ / F₂ = l₂ / l₁</li>
+            <li><strong>Сила тяжести:</strong> F = m · g</li>
+        </ul>
+    </details>
+
+    <!-- Задача 1 -->
+    <div class="task-card" data-answer="10">
+        <h3>Задача 1. Момент силы</h3>
+        <span class="tag">Момент силы</span>
+        <p class="task-text">На рычаг действует сила 5 Н. Плечо силы равно 2 м. Найдите момент этой силы. (Ответ в Н·м).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Н·м</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>M = F · l.</p>
+            <p>M = 5 Н · 2 м = 10 Н·м.</p>
+        </div>
+    </div>
+
+    <!-- Задача 2 -->
+    <div class="task-card" data-answer="2">
+        <h3>Задача 2. Плечо силы</h3>
+        <span class="tag">Момент силы</span>
+        <p class="task-text">Момент силы равен 12 Н·м, а сама сила равна 6 Н. Найдите плечо силы. (Ответ в м).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>м</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>l = M / F.</p>
+            <p>l = 12 / 6 = 2 м.</p>
+        </div>
+    </div>
+
+    <!-- Задача 3 -->
+    <div class="task-card" data-answer="0.5">
+        <h3>Задача 3. Условие равновесия рычага</h3>
+        <span class="tag">Рычаг</span>
+        <p class="task-text">На левое плечо рычага (длина 1 м) действует сила 2 Н. Какая сила должна действовать на правое плечо длиной 4 м, чтобы рычаг находился в равновесии? (Ответ в Н).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Н</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>По правилу моментов: F₁ · l₁ = F₂ · l₂.</p>
+            <p>2 · 1 = F₂ · 4 => F₂ = 2 / 4 = 0,5 Н.</p>
+        </div>
+    </div>
+
+    <!-- Задача 4 -->
+    <div class="task-card" data-answer="4">
+        <h3>Задача 4. Плечо (пропорция)</h3>
+        <span class="tag">Рычаг</span>
+        <p class="task-text">Рычаг находится в равновесии. На левое плечо длиной 2 м действует сила 6 Н. Какая сила действует на правое плечо длиной 3 м? (Ответ в Н).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Н</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>F₁ · l₁ = F₂ · l₂.</p>
+            <p>6 · 2 = F₂ · 3 => 12 = 3 · F₂ => F₂ = 4 Н.</p>
+        </div>
+    </div>
+
+    <!-- Задача 5 -->
+    <div class="task-card" data-answer="20">
+        <h3>Задача 5. Сила тяжести и рычаг</h3>
+        <span class="tag">Рычаг</span>
+        <p class="task-text">К левому плечу рычага (длина 0,5 м) подвешен груз массой 4 кг. Какая сила нужна на правом плече длиной 1 м для равновесия? (g = 10 м/с². Ответ в Н).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Н</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Сила тяжести груза: F₁ = m · g = 4 · 10 = 40 Н.</p>
+            <p>F₁ · l₁ = F₂ · l₂ => 40 · 0,5 = F₂ · 1 => F₂ = 20 Н.</p>
+        </div>
+    </div>
+
+    <!-- Задача 6 -->
+    <div class="task-card" data-answer="30">
+        <h3>Задача 6. Момент силы тяжести</h3>
+        <span class="tag">Момент силы</span>
+        <p class="task-text">Стержень длиной 2 м подвешен за середину. На расстоянии 0,5 м от точки подвеса подвешен груз массой 6 кг. Каков момент силы тяжести этого груза относительно точки подвеса? (g = 10 м/с². Ответ в Н·м).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Н·м</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Сила тяжести: F = m · g = 6 · 10 = 60 Н.</p>
+            <p>Плечо (расстояние от точки подвеса до груза) l = 0,5 м.</p>
+            <p>M = F · l = 60 · 0,5 = 30 Н·м.</p>
+        </div>
+    </div>
+
+    <!-- Задача 7 -->
+    <div class="task-card" data-answer="2">
+        <h3>Задача 7. Центр тяжести</h3>
+        <span class="tag">Центр тяжести</span>
+        <p class="task-text">Однородный стержень длиной 4 м подвесили за один конец. На каком расстоянии от точки подвеса будет находиться центр тяжести стержня? (Ответ в м).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>м</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Центр тяжести однородного стержня находится посередине.</p>
+            <p>l = 4 / 2 = 2 м.</p>
+        </div>
+    </div>
+
+    <!-- Задача 8 -->
+    <div class="task-card" data-answer="15">
+        <h3>Задача 8. Равновесие (рычаг)</h3>
+        <span class="tag">Рычаг</span>
+        <p class="task-text">Рычаг имеет плечи 30 см и 10 см. На большее плечо действует сила 5 Н. Какая сила должна действовать на меньшее плечо для равновесия? (Ответ в Н).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Н</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>F₁ · l₁ = F₂ · l₂.</p>
+            <p>5 Н · 0,3 м = F₂ · 0,1 м (переводим см в м, или считаем в см — результат тот же).</p>
+            <p>5 · 30 = F₂ · 10 => 150 = 10 · F₂ => F₂ = 15 Н.</p>
+        </div>
+    </div>
+
+    <!-- Задача 9 -->
+    <div class="task-card" data-answer="100">
+        <h3>Задача 9. Момент силы (угол 90°)</h3>
+        <span class="tag">Момент силы</span>
+        <p class="task-text">К концу стержня длиной 2 м, закрепленного в шарнире, приложена сила 50 Н перпендикулярно стержню. Найдите момент этой силы относительно шарнира. (Ответ в Н·м).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Н·м</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Если сила перпендикулярна стержню, то плечо равно длине стержня.</p>
+            <p>M = F · l = 50 · 2 = 100 Н·м.</p>
+        </div>
+    </div>
+
+    <!-- Задача 10 -->
+    <div class="task-card" data-answer="3">
+        <h3>Задача 10. Условие равновесия</h3>
+        <span class="tag">Равновесие</span>
+        <p class="task-text">На невесомом рычаге уравновешены два груза. Масса левого груза 6 кг, плечо левого груза 1 м. Какова масса правого груза, если его плечо равно 2 м? (g = 10 м/с². Ответ в кг).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>кг</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Правило моментов: m₁ · g · l₁ = m₂ · g · l₂. Сокращаем g.</p>
+            <p>m₁ · l₁ = m₂ · l₂ => 6 · 1 = m₂ · 2 => m₂ = 3 кг.</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let solvedCount = 0;
+    const solvedTasks = new Set();
+
+    function checkAnswer(button) {
+        const card = button.closest('.task-card');
+        const input = card.querySelector('.answer-input');
+        const resultDiv = card.querySelector('.result');
+        const correctAnswer = parseFloat(card.getAttribute('data-answer'));
+        const userAnswerStr = input.value.trim().replace(',', '.').replace('−', '-');
+
+        if (userAnswerStr === '') {
+            resultDiv.textContent = 'Введите ответ!';
+            resultDiv.className = 'result incorrect';
+            return;
+        }
+
+        const userAnswer = parseFloat(userAnswerStr);
+        const taskId = Array.from(document.querySelectorAll('.task-card')).indexOf(card);
+
+        if (Math.abs(userAnswer - correctAnswer) < 0.01) {
+            resultDiv.textContent = 'Верно! ✅';
+            resultDiv.className = 'result correct';
+            if (!solvedTasks.has(taskId)) {
+                solvedTasks.add(taskId);
+                solvedCount++;
+                document.getElementById('score').textContent = solvedCount;
+            }
+        } else {
+            resultDiv.textContent = 'Неверно. Попробуйте еще раз. ❌';
+            resultDiv.className = 'result incorrect';
+            if (solvedTasks.has(taskId)) {
+                solvedTasks.delete(taskId);
+                solvedCount--;
+                document.getElementById('score').textContent = solvedCount;
+            }
+        }
+    }
+
+    function toggleSolution(button) {
+        const card = button.closest('.task-card');
+        const solutionDiv = card.querySelector('.solution');
+        if (solutionDiv.style.display === 'block') {
+            solutionDiv.style.display = 'none';
+            button.textContent = 'Показать решение';
+        } else {
+            solutionDiv.style.display = 'block';
+            button.textContent = 'Скрыть решение';
+        }
+    }
+</script>
+
+</body>
+</html>
