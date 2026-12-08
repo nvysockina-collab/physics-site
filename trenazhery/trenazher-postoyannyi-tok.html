@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажер по физике: Законы постоянного тока</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { background-color: #c0392b; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+        .header h1 { margin: 0; font-size: 24px; }
+        .header p { margin: 5px 0 0; font-size: 14px; opacity: 0.8; }
+        .info-box { background-color: #fcebea; border-left: 4px solid #e74c3c; padding: 15px; border-radius: 4px; margin-bottom: 20px; font-size: 14px; }
+        .score-box { font-weight: bold; color: #c0392b; margin-top: 10px; }
+        .formula-box { background-color: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .formula-box summary { cursor: pointer; font-weight: bold; color: #e74c3c; }
+        .formula-box ul { margin-top: 10px; padding-left: 20px; }
+        .task-card { background-color: #fff; padding: 20px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .task-card h3 { margin-top: 0; color: #c0392b; font-size: 18px; }
+        .tag { background-color: #e0e0e0; color: #555; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .task-text { margin: 15px 0; }
+        .input-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        input[type="text"] { padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; width: 120px; font-size: 16px; }
+        button { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: bold; transition: background 0.3s; }
+        .btn-check { background-color: #e74c3c; color: white; }
+        .btn-check:hover { background-color: #c0392b; }
+        .btn-show { background-color: #ecf0f1; color: #333; }
+        .btn-show:hover { background-color: #bdc3c7; }
+        .result { margin-top: 10px; font-weight: bold; font-size: 14px; }
+        .correct { color: #27ae60; }
+        .incorrect { color: #e74c3c; }
+        .solution { display: none; margin-top: 15px; padding: 15px; background-color: #f9f9f9; border-left: 3px solid #f1c40f; font-size: 14px; }
+        .solution p { margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Тренажер по физике: Законы постоянного тока</h1>
+        <p>Сила тока, напряжение, закон Ома, соединения. 8 класс</p>
+    </div>
+
+    <div class="info-box">
+        <p><strong>Инструкция:</strong> Решите задачу, введите числовой ответ в указанных единицах и нажмите «Проверить».</p>
+        <p>Дробную часть можно писать через точку или запятую.</p>
+        <div class="score-box">Решено верно: <span id="score">0</span> из 10</div>
+    </div>
+
+    <details class="formula-box">
+        <summary>▶ Шпаргалка: основные формулы</summary>
+        <ul>
+            <li><strong>Сила тока:</strong> I = q / t</li>
+            <li><strong>Закон Ома:</strong> I = U / R</li>
+            <li><strong>Последовательное соединение:</strong> I = I₁ = I₂; U = U₁ + U₂; R = R₁ + R₂</li>
+            <li><strong>Параллельное соединение:</strong> U = U₁ = U₂; I = I₁ + I₂; 1/R = 1/R₁ + 1/R₂</li>
+            <li><strong>Мощность тока:</strong> P = U · I = I² · R</li>
+            <li><strong>Закон Джоуля-Ленца:</strong> Q = I² · R · t</li>
+        </ul>
+    </details>
+
+    <!-- Задача 1 -->
+    <div class="task-card" data-answer="2">
+        <h3>Задача 1. Сила тока</h3>
+        <span class="tag">Электрический ток</span>
+        <p class="task-text">Через поперечное сечение проводника за 10 с проходит заряд 20 Кл. Найдите силу тока. (Ответ в А).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>А</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>I = q / t.</p>
+            <p>I = 20 Кл / 10 с = 2 А.</p>
+        </div>
+    </div>
+
+    <!-- Задача 2 -->
+    <div class="task-card" data-answer="4">
+        <h3>Задача 2. Закон Ома</h3>
+        <span class="tag">Закон Ома</span>
+        <p class="task-text">Напряжение на резисторе 12 В, его сопротивление 3 Ом. Найдите силу тока в цепи. (Ответ в А).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>А</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>По закону Ома: I = U / R.</p>
+            <p>I = 12 В / 3 Ом = 4 А.</p>
+        </div>
+    </div>
+
+    <!-- Задача 3 -->
+    <div class="task-card" data-answer="15">
+        <h3>Задача 3. Напряжение</h3>
+        <span class="tag">Закон Ома</span>
+        <p class="task-text">Сила тока в проводнике 0,5 А, его сопротивление 30 Ом. Найдите напряжение на концах проводника. (Ответ в В).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>В</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>U = I · R.</p>
+            <p>U = 0,5 А · 30 Ом = 15 В.</p>
+        </div>
+    </div>
+
+    <!-- Задача 4 -->
+    <div class="task-card" data-answer="10">
+        <h3>Задача 4. Последовательное соединение</h3>
+        <span class="tag">Соединение</span>
+        <p class="task-text">Два резистора с сопротивлениями 4 Ом и 6 Ом соединены последовательно. Найдите общее сопротивление. (Ответ в Ом).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Ом</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>При последовательном соединении R = R₁ + R₂.</p>
+            <p>R = 4 + 6 = 10 Ом.</p>
+        </div>
+    </div>
+
+    <!-- Задача 5 -->
+    <div class="task-card" data-answer="2">
+        <h3>Задача 5. Параллельное соединение</h3>
+        <span class="tag">Соединение</span>
+        <p class="task-text">Два резистора с сопротивлениями 3 Ом и 6 Ом соединены параллельно. Найдите общее сопротивление. (Ответ в Ом).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Ом</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>При параллельном соединении: 1/R = 1/R₁ + 1/R₂.</p>
+            <p>1/R = 1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2.</p>
+            <p>R = 2 Ом.</p>
+        </div>
+    </div>
+
+    <!-- Задача 6 -->
+    <div class="task-card" data-answer="24">
+        <h3>Задача 6. Мощность тока</h3>
+        <span class="tag">Работа и мощность</span>
+        <p class="task-text">Сила тока в лампе 2 А, напряжение 12 В. Найдите мощность тока. (Ответ в Вт).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Вт</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>P = U · I.</p>
+            <p>P = 12 В · 2 А = 24 Вт.</p>
+        </div>
+    </div>
+
+    <!-- Задача 7 -->
+    <div class="task-card" data-answer="6000">
+        <h3>Задача 7. Работа тока</h3>
+        <span class="tag">Работа и мощность</span>
+        <p class="task-text">Электрический прибор мощностью 100 Вт работает 1 минуту. Какую работу совершит ток? (Ответ в Дж).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Дж</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>A = P · t.</p>
+            <p>t = 1 мин = 60 с.</p>
+            <p>A = 100 Вт · 60 с = 6000 Дж.</p>
+        </div>
+    </div>
+
+    <!-- Задача 8 -->
+    <div class="task-card" data-answer="90">
+        <h3>Задача 8. Закон Джоуля-Ленца</h3>
+        <span class="tag">Закон Джоуля-Ленца</span>
+        <p class="task-text">Какое количество теплоты выделится в проводнике сопротивлением 2 Ом за 5 с при силе тока 3 А? (Ответ в Дж).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Дж</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>Q = I² · R · t.</p>
+            <p>Q = 3² · 2 · 5 = 9 · 10 = 90 Дж.</p>
+        </div>
+    </div>
+
+    <!-- Задача 9 -->
+    <div class="task-card" data-answer="0.5">
+        <h3>Задача 9. Сопротивление</h3>
+        <span class="tag">Закон Ома</span>
+        <p class="task-text">Напряжение на участке цепи 6 В, сила тока 12 А. Найдите сопротивление участка. (Ответ в Ом).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Ом</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>По закону Ома: R = U / I.</p>
+            <p>R = 6 В / 12 А = 0,5 Ом.</p>
+        </div>
+    </div>
+
+    <!-- Задача 10 -->
+    <div class="task-card" data-answer="2">
+        <h3>Задача 10. Смешанное соединение</h3>
+        <span class="tag">Соединение</span>
+        <p class="task-text">Два резистора по 2 Ом соединены параллельно, и к ним последовательно подключен резистор 1 Ом. Найдите общее сопротивление. (Ответ в Ом).</p>
+        <div class="input-group">
+            <label>Ответ:</label>
+            <input type="text" class="answer-input">
+            <span>Ом</span>
+            <button class="btn-check" onclick="checkAnswer(this)">Проверить</button>
+            <button class="btn-show" onclick="toggleSolution(this)">Показать решение</button>
+        </div>
+        <div class="result"></div>
+        <div class="solution">
+            <p>1) Параллельное соединение двух по 2 Ом: R_пар = (2 · 2) / (2 + 2) = 1 Ом.</p>
+            <p>2) Последовательное с резистором 1 Ом: R_общ = 1 + 1 = 2 Ом.</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let solvedCount = 0;
+    const solvedTasks = new Set();
+
+    function checkAnswer(button) {
+        const card = button.closest('.task-card');
+        const input = card.querySelector('.answer-input');
+        const resultDiv = card.querySelector('.result');
+        const correctAnswer = parseFloat(card.getAttribute('data-answer'));
+        const userAnswerStr = input.value.trim().replace(',', '.').replace('−', '-');
+
+        if (userAnswerStr === '') {
+            resultDiv.textContent = 'Введите ответ!';
+            resultDiv.className = 'result incorrect';
+            return;
+        }
+
+        const userAnswer = parseFloat(userAnswerStr);
+        const taskId = Array.from(document.querySelectorAll('.task-card')).indexOf(card);
+
+        if (Math.abs(userAnswer - correctAnswer) < 0.01) {
+            resultDiv.textContent = 'Верно! ✅';
+            resultDiv.className = 'result correct';
+            if (!solvedTasks.has(taskId)) {
+                solvedTasks.add(taskId);
+                solvedCount++;
+                document.getElementById('score').textContent = solvedCount;
+            }
+        } else {
+            resultDiv.textContent = 'Неверно. Попробуйте еще раз. ❌';
+            resultDiv.className = 'result incorrect';
+            if (solvedTasks.has(taskId)) {
+                solvedTasks.delete(taskId);
+                solvedCount--;
+                document.getElementById('score').textContent = solvedCount;
+            }
+        }
+    }
+
+    function toggleSolution(button) {
+        const card = button.closest('.task-card');
+        const solutionDiv = card.querySelector('.solution');
+        if (solutionDiv.style.display === 'block') {
+            solutionDiv.style.display = 'none';
+            button.textContent = 'Показать решение';
+        } else {
+            solutionDiv.style.display = 'block';
+            button.textContent = 'Скрыть решение';
+        }
+    }
+</script>
+
+</body>
+</html>
